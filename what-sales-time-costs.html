@@ -56,6 +56,17 @@
   </script>
   <link rel="stylesheet" href="styles.css?v=33" />
   <style>
+    table.split-table { display: block; width: 100%; border-collapse: collapse; }
+    table.split-table thead, table.split-table tbody { display: block; }
+    table.split-table tr.st-row > * { padding: 0; text-align: left; font-weight: inherit; }
+    table.split-table thead .st-row:last-child { border-bottom: 0; }
+    table.split-table .st-head > * { color: var(--gray-950); }
+    table.split-table.st-3 tr.st-row > :first-child { color: var(--gray-950); }
+    table.split-table.st-3 tr.st-row:not(.st-head) > :nth-child(2) { color: var(--clay-ink); font-weight: 500; }
+    table.split-table.st-3 tr.st-row:not(.st-head) > :nth-child(3) { color: var(--gray-700); }
+    table.split-table .st-total > * { color: var(--gray-950) !important; font-weight: 700; }
+  </style>
+  <style>
     .calc { margin: 32px 0; padding: 28px; border-radius: 16px; background: var(--gray-100); display: grid; gap: 18px; font-family: var(--sans); }
     .calc output { font-weight: 600; color: var(--clay-ink); }
     .calc input[type="range"] { height: auto; padding: 0; border: 0; background: none; accent-color: var(--clay); }
@@ -189,19 +200,22 @@
           <h2><span class="h-num">2</span> What does each role earn per hour?</h2>
           <p>Here is what people in Danish private companies earned in 2025. Both columns are the median: half earn more, half earn less. Pension is included.</p>
 
-          <div class="split-table st-3" role="table" aria-label="Median earnings per hour worked and per month, by role, private sector, 2025" style="font-variant-numeric: tabular-nums">
-            <div class="st-row st-head" role="row"><span role="columnheader">Role</span><span role="columnheader">Per hour worked</span><span role="columnheader">Per month</span></div>
-            <div class="st-row" role="row"><span role="cell">Sales and marketing managers</span><span role="cell">620 kr.</span><span role="cell">84,400 kr.</span></div>
-            <div class="st-row" role="row"><span role="cell">ICT sales professionals</span><span role="cell">550 kr.</span><span role="cell">74,100 kr.</span></div>
-            <div class="st-row" role="row"><span role="cell">Technical sales professionals</span><span role="cell">531 kr.</span><span role="cell">71,800 kr.</span></div>
-            <div class="st-row" role="row"><span role="cell">Commercial sales representatives</span><span role="cell">405 kr.</span><span role="cell">54,800 kr.</span></div>
-            <div class="st-row" role="row"><span role="cell">Other sales workers</span><span role="cell">374 kr.</span><span role="cell">51,100 kr.</span></div>
-            <div class="st-row" role="row"><span role="cell">General office clerks</span><span role="cell">340 kr.</span><span role="cell">46,700 kr.</span></div>
-            <div class="st-row" role="row"><span role="cell">Accounting and bookkeeping clerks</span><span role="cell">337 kr.</span><span role="cell">46,300 kr.</span></div>
-            <div class="st-row" role="row"><span role="cell">Contact centre clerks</span><span role="cell">279 kr.</span><span role="cell">38,600 kr.</span></div>
-            <div class="st-row" role="row"><span role="cell">Production clerks</span><span role="cell">278 kr.</span><span role="cell">38,800 kr.</span></div>
-            <div class="st-row st-total" role="row"><span role="cell">All employees, private sector</span><span role="cell">358 kr.</span><span role="cell">49,100 kr.</span></div>
-          </div>
+          <table class="split-table st-3" role="table" style="font-variant-numeric: tabular-nums">
+            <caption class="sr-only">Median earnings per hour worked and per month, by role, private sector, 2025</caption>
+            <thead><tr class="st-row st-head" role="row"><th scope="col" role="columnheader">Role</th><th scope="col" role="columnheader">Per hour worked</th><th scope="col" role="columnheader">Per month</th></tr></thead>
+            <tbody>
+              <tr class="st-row" role="row"><th scope="row" role="rowheader">Sales and marketing managers</th><td role="cell">620 kr.</td><td role="cell">84,400 kr.</td></tr>
+              <tr class="st-row" role="row"><th scope="row" role="rowheader">ICT sales professionals</th><td role="cell">550 kr.</td><td role="cell">74,100 kr.</td></tr>
+              <tr class="st-row" role="row"><th scope="row" role="rowheader">Technical sales professionals</th><td role="cell">531 kr.</td><td role="cell">71,800 kr.</td></tr>
+              <tr class="st-row" role="row"><th scope="row" role="rowheader">Commercial sales representatives</th><td role="cell">405 kr.</td><td role="cell">54,800 kr.</td></tr>
+              <tr class="st-row" role="row"><th scope="row" role="rowheader">Other sales workers</th><td role="cell">374 kr.</td><td role="cell">51,100 kr.</td></tr>
+              <tr class="st-row" role="row"><th scope="row" role="rowheader">General office clerks</th><td role="cell">340 kr.</td><td role="cell">46,700 kr.</td></tr>
+              <tr class="st-row" role="row"><th scope="row" role="rowheader">Accounting and bookkeeping clerks</th><td role="cell">337 kr.</td><td role="cell">46,300 kr.</td></tr>
+              <tr class="st-row" role="row"><th scope="row" role="rowheader">Contact centre clerks</th><td role="cell">279 kr.</td><td role="cell">38,600 kr.</td></tr>
+              <tr class="st-row" role="row"><th scope="row" role="rowheader">Production clerks</th><td role="cell">278 kr.</td><td role="cell">38,800 kr.</td></tr>
+              <tr class="st-row st-total" role="row"><th scope="row" role="rowheader">All employees, private sector</th><td role="cell">358 kr.</td><td role="cell">49,100 kr.</td></tr>
+            </tbody>
+          </table>
           <p class="bg-note" style="font-family:var(--sans);font-size:14px;color:var(--gray-600)">Source: <a href="https://www.statistikbanken.dk/LONS20">Statistics Denmark, table LONS20</a>, 2025, private companies and organisations, all forms of pay. Monthly figures are Statistics Denmark’s standardised monthly earnings, rounded to the nearest 100 kr. Role names are shortened.</p>
 
           <p>The role most sales teams are built around, the commercial sales representative, is also the biggest group: about 30,000 full-time employees in the statistic. The typical one earns <strong>405 kr. per hour worked</strong>, or about <strong>54,800 kr. a month</strong>.</p>
