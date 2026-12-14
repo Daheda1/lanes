@@ -29,7 +29,7 @@
   "@graph": [
     {
       "@type": "ProfessionalService",
-      "@id": "https://lanes.dk/da/#organization",
+      "@id": "https://lanes.dk/#organization",
       "name": "lanes",
       "url": "https://lanes.dk/da/",
       "logo": "https://lanes.dk/logo/lanes-icon.png",
@@ -46,7 +46,7 @@
         "name": "Danmark"
       },
       "founder": {
-        "@id": "https://lanes.dk/da/#danni-dahl"
+        "@id": "https://lanes.dk/#danni-dahl"
       },
       "knowsAbout": [
         "Analyse af salgsprocesser",
@@ -68,13 +68,16 @@
     },
     {
       "@type": "Person",
-      "@id": "https://lanes.dk/da/#danni-dahl",
+      "@id": "https://lanes.dk/#danni-dahl",
       "name": "Danni Dahl",
       "jobTitle": "Stifter",
-      "description": "AI-ingeniør med to års erfaring som automatiseringskonsulent.",
+      "description": "AI-ingeniør med to års erfaring som AI-konsulent.",
+      "url": "https://lanes.dk/about.html",
+      "sameAs": ["https://www.linkedin.com/in/danni-dahl-112a06222/"],
+      "alumniOf": {"@type": "CollegeOrUniversity", "name": "Aalborg University", "sameAs": "https://www.aau.dk/"},
       "image": "https://lanes.dk/founder.jpg",
       "worksFor": {
-        "@id": "https://lanes.dk/da/#organization"
+        "@id": "https://lanes.dk/#organization"
       },
       "address": {
         "@type": "PostalAddress",
@@ -95,7 +98,7 @@
       "url": "https://lanes.dk/da/",
       "name": "lanes",
       "publisher": {
-        "@id": "https://lanes.dk/da/#organization"
+        "@id": "https://lanes.dk/#organization"
       },
       "inLanguage": "en"
     },
@@ -186,7 +189,7 @@
             </a>
           </div>
         </div>
-        <a class="pill" href="#about">Om</a>
+        <a class="pill" href="about.html">Om</a>
         <a class="pill" href="method.html">Metode</a>
       </nav>
 
@@ -208,7 +211,7 @@
     <div class="mobile-menu" id="mobile-menu" hidden>
       <div class="wrap">
         <a href="services.html">Ydelser</a>
-        <a href="#about">Om</a>
+        <a href="about.html">Om</a>
         <a href="method.html">Metode</a>
         <a href="articles.html">Artikler</a>
         <a href="#contact">Book et opkald</a>

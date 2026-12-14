@@ -13,6 +13,7 @@ Contact: hello@lanes.dk, +45 91 74 05 80.
 ## Pages
 
 - [Home](https://lanes.dk/): what lanes does, how the two days work, common problems, the founder and contact form
+- [About](https://lanes.dk/about.html): who is behind lanes (founder Danni Dahl, AI engineer, Aalborg University), what we believe and how we work
 - [Services](https://lanes.dk/services.html): the five services, what each one does and the problem it removes
 - [The lanes method](https://lanes.dk/method.html): the two-day analysis step by step, the deliverable, and what happens if you go ahead
 - [Sales automation](https://lanes.dk/sales-automation.html): lead routing, first replies, follow-up on quiet quotes and CRM hygiene, built on readable rules
