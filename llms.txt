@@ -15,6 +15,10 @@ Contact: hello@lanes.dk, +45 91 74 05 80.
 - [Home](https://lanes.dk/): what lanes does, how the two days work, common problems, the founder and contact form
 - [Services](https://lanes.dk/services.html): the five services, what each one does and the problem it removes
 - [The lanes method](https://lanes.dk/method.html): the two-day analysis step by step, the deliverable, and what happens if you go ahead
+- [Sales automation](https://lanes.dk/sales-automation.html): lead routing, first replies, follow-up on quiet quotes and CRM hygiene, built on readable rules
+- [AI sales assistants](https://lanes.dk/ai-sales-assistants.html): account briefs, call summaries in the CRM and first drafts, with a seller approving everything
+- [Quote automation](https://lanes.dk/quote-automation.html): pricing written down as rules so quotes are drafted and checked the same day
+- [CRM and ERP integration](https://lanes.dk/crm-erp-integration.html): orders read from email and PDF and proposed in the ERP, and a CRM that fills itself in
 
 ## Articles
 
