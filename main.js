@@ -707,7 +707,7 @@
       button.textContent = tr("Sending…", "Sender…");
       try {
         const payload = { ...data, subject: `${tr("New enquiry from", "Ny henvendelse fra")} ${data.name}${data.company ? `, ${data.company}` : ""}` };
-        if (form.dataset.accessKey) payload.access_key = form.dataset.accessKey;
+        if (form.dataset.accessKey) Object.assign(payload, { access_key: form.dataset.accessKey, from_name: "lanes.dk", replyto: data.email });
         const res = await fetch(endpoint, {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
