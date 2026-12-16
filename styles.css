@@ -594,7 +594,7 @@ svg { display: block; }
 .sf-nav { display: flex; gap: 8px 22px; flex-wrap: wrap; font-size: 14.5px; }
 .sf-nav a:hover { color: var(--clay-ink); }
 .sf-legal { display: flex; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; padding-top: 14px; font-size: 13px; color: var(--gray-600); }
-.sf-links { display: flex; gap: 16px; }
+.sf-links { display: flex; flex-wrap: wrap; gap: 6px 16px; }
 .sf-links a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--gray-300); }
 .sf-links a:hover { color: var(--gray-950); text-decoration-color: var(--gray-950); }
 .footer-mission strong { color: var(--gray-200); font-weight: 600; }
