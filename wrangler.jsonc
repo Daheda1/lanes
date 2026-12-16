@@ -5,6 +5,8 @@
   "name": "lanes-dk",
   "main": "worker.js",
   "compatibility_date": "2026-12-01",
+  // keep variables set in the dashboard when deploying from the repository
+  "keep_vars": true,
   "assets": {
     "directory": "./",
     "binding": "ASSETS",
