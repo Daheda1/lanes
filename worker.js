@@ -13,6 +13,14 @@ const LIMITS = { name: 120, email: 200, company: 160, team_size: 40, message: 40
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    // one canonical address: https://lanes.dk (www and plain http redirect)
+    if (url.hostname === "www.lanes.dk" || (url.protocol === "http:" && url.hostname === "lanes.dk")) {
+      url.protocol = "https:";
+      url.hostname = "lanes.dk";
+      return Response.redirect(url.toString(), 301);
+    }
+
     if (url.pathname === "/api/contact") return handleContact(request, env);
     return env.ASSETS.fetch(request);
   },
