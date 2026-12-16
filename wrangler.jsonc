@@ -1,10 +1,15 @@
 {
-  // Cloudflare Worker that serves the static site from this repository.
+  // Cloudflare Worker for lanes.dk: serves the static site from this repository
+  // and handles /api/contact (posts form enquiries to Microsoft Teams).
+  // Secret needed: TEAMS_WEBHOOK_URL (set in the Cloudflare dashboard).
   "name": "lanes-dk",
+  "main": "worker.js",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./",
+    "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
   }
 }

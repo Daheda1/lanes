@@ -703,6 +703,14 @@
         return;
       }
 
+      // also post the enquiry to the team's Teams channel (handled by the Cloudflare Worker)
+      fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...data, website: form.elements.website.value, lang: document.documentElement.lang }),
+        keepalive: true,
+      }).catch(() => {});
+
       button.disabled = true;
       button.textContent = tr("Sending…", "Sender…");
       try {
