@@ -163,8 +163,8 @@
         <section id="introduction">
           <h2 class="sr-only">Hvordan estimerer vi den tid, I får tilbage?</h2>
           <p class="prose-lede">Tidsestimatet er det tal, folk går mest op i. Derfor skal det også være det tal, I lettest kan kontrollere.</p>
-          <div class="callout"><p class="callout-title">Kort fortalt</p><p>For hvert trin i as-is-swimlanen noterer vi den aktive arbejdstid, hvor ofte det sker, og ventetiden omkring det, ud fra det vi ser hos jer og ikke leverandørernes benchmarks. Vi giver et interval, anbefaler ud fra den lave ende, stiller det op mod, hvad det koster at bygge og drive, og måler igen efter idriftsættelse.</p></div>
-          <p>De fleste estimater i branchen kommer et andet sted fra: en leverandørs kundecase, en brancherapport, et slide, hvor der står “spar op til 40 %”. De passer måske for nogen. De siger meget lidt om jeres team.</p>
+          <div class="callout"><p class="callout-title">Kort fortalt</p><p>For hvert trin i as-is-swimlanen noterer vi den aktive arbejdstid, hvor ofte det sker, og ventetiden omkring det, ud fra det, vi ser hos jer, og ikke ud fra leverandørernes benchmarks. Vi giver et interval, anbefaler ud fra den lave ende, stiller det op mod, hvad det koster at bygge og drive, og måler igen efter idriftsættelse.</p></div>
+          <p>De fleste estimater i branchen kommer et andet sted fra: en leverandørs kundecase, en brancherapport, et slide, hvor der står “spar op til 40 %”. De holder måske stik hos nogen. De siger meget lidt om jeres team.</p>
           <p>Vores kommer fra det, vi ser i løbet af de to dage, i jeres proces og hos jeres folk. Og vi viser mellemregningerne, så I kan følge hvert trin fra det, vi så, til tallet på bundlinjen.</p>
         </section>
 
@@ -174,7 +174,7 @@
 
           <div class="split-table st-3 st-plain" role="table" aria-label="Det, vi måler for hvert trin">
             <div class="st-row st-head" role="row"><span role="columnheader">Mål</span><span role="columnheader">Hvad det betyder</span><span role="columnheader">Sådan finder vi det</span></div>
-            <div class="st-row" role="row"><span role="cell">Aktiv arbejdstid</span><span role="cell">De minutter, nogen faktisk arbejder på trinnet</span><span role="cell">Vi ser rigtige sager og spørger bagefter</span></div>
+            <div class="st-row" role="row"><span role="cell">Aktiv arbejdstid</span><span role="cell">De minutter, nogen faktisk arbejder på trinnet</span><span role="cell">Vi ser med på rigtige sager og spørger bagefter</span></div>
             <div class="st-row" role="row"><span role="cell">Hyppighed</span><span role="cell">Hvor tit trinnet forekommer</span><span role="cell">Optællinger fra jeres CRM eller indbakke</span></div>
             <div class="st-row" role="row"><span role="cell">Ventetid</span><span role="cell">Hvor længe arbejdet ligger stille før næste trin</span><span role="cell">Tidsstempler på de seneste sager</span></div>
             <div class="st-row" role="row"><span role="cell">Omarbejde</span><span role="cell">Hvor tit det skal laves om</span><span role="cell">Vi spørger dem, der retter det</span></div>
@@ -223,10 +223,10 @@
                   <text x="222" y="172">10</text>
                 </g>
                 <path d="M248 167H652" stroke="#C6613F" stroke-width="2" stroke-dasharray="5 5"/>
-                <text x="430" y="210" fill="#C6613F" font-family="Figtree, sans-serif" font-size="14" text-anchor="middle">45 minutter tilbage på hvert tilbud</text>
+                <text x="430" y="210" fill="#C6613F" font-family="Figtree, sans-serif" font-size="14" text-anchor="middle">45 minutter sparet på hvert tilbud</text>
               </svg>
             </div>
-            <figcaption>Skraveret: arbejde, der forsvinder i to-be. Hvidt: arbejde, et menneske stadig udfører, med vilje.</figcaption>
+            <figcaption>Skraveret: arbejde, der forsvinder i to-be. Hvidt: arbejde, som et menneske bevidst stadig udfører.</figcaption>
           </figure>
 
           <p>Herfra er regnestykket enkelt, og vi viser det altid:</p>
@@ -247,7 +247,7 @@
             <p>Hvis den lave ende ikke kan betale sig, er banen ikke værd at bygge.</p>
           </blockquote>
 
-          <p>Vi siger også, hvad estimatet ikke tager med. Hurtigere tilbud giver ofte flere ordrer, men det er svært at bevise på forhånd, så vi nævner det og regner det ikke med.</p>
+          <p>Vi siger også, hvad estimatet ikke tager med. Hurtigere tilbud giver ofte flere ordrer, men det er svært at bevise på forhånd, så vi nævner det, men regner det ikke med.</p>
         </section>
 
         <section id="cost">
@@ -263,7 +263,7 @@
           <div class="callout">
             <p class="callout-title">Den sammenligning, vi viser jer</p>
             <ol class="deliverables">
-              <li><span class="n">1</span><div><strong>Værdi pr. år</strong><span>Sparede timer pr. uge, lav ende × jeres timepris × 46 uger.</span></div></li>
+              <li><span class="n">1</span><div><strong>Værdi pr. år</strong><span>Sparede timer pr. uge i den lave ende × jeres timepris × 46 uger.</span></div></li>
               <li><span class="n">2</span><div><strong>Omkostning det første år</strong><span>At bygge det plus et års drift og vedligehold.</span></div></li>
               <li><span class="n">3</span><div><strong>Tilbagebetalingstid</strong><span>Hvor mange måneder der går, før værdien har dækket omkostningen.</span></div></li>
             </ol>
@@ -273,8 +273,8 @@
         <section id="after">
           <h2><span class="h-num">6</span> Hvordan tjekker vi estimatet bagefter?</h2>
           <p>Et estimat, man aldrig tjekker, er bare en salgstale. Fordi vi skrev as-is-tallene ned i løbet af de to dage, har vi et udgangspunkt. Et par uger efter idriftsættelsen måler vi de samme trin igen med samme metode og sammenligner.</p>
-          <p>Ligger resultatet under intervallet, finder vi ud af hvorfor og retter det. Det hører med til at blive efter idriftsættelsen og er ikke noget ekstra.</p>
-          <p>I kan læse resten af, <a href="method.html">hvordan de to dage foregår</a>, eller hvorfor det meste af to-be er almindelige regler og ikke AI, i <a href="when-ai-is-the-wrong-tool.html">Når AI er det forkerte værktøj</a>.</p>
+          <p>Ligger resultatet under intervallet, finder vi ud af hvorfor og retter det. Det hører med til opfølgningen efter idriftsættelsen og er ikke noget ekstra.</p>
+          <p>I kan læse mere om, <a href="method.html">hvordan de to dage foregår</a>, eller om, hvorfor det meste af to-be er almindelige regler og ikke AI, i <a href="when-ai-is-the-wrong-tool.html">Når AI er det forkerte værktøj</a>.</p>
         </section>
       </article>
     </div>
@@ -287,7 +287,7 @@
       </div>
       <div class="btn-row contact-cta">
         <a class="btn btn-dark btn-lg" href="index.html#contact">Book et opkald <span aria-hidden="true">→</span></a>
-        <a class="btn btn-flat btn-lg" href="method.html">Læs metoden</a>
+        <a class="btn btn-flat btn-lg" href="method.html">Læs om metoden</a>
       </div>
       <p class="contact-line">
         <a href="mailto:hello@lanes.dk">hello@lanes.dk</a>
