@@ -139,11 +139,33 @@
 }
   </script>
   <link rel="stylesheet" href="styles.css?v=33" />
+  <style>
+    .svc-hero { min-height: 0; background: var(--svc-bg); color: var(--gray-950); }
+    .svc-hero::before { display: none; }
+    .svc-hero .article-hero-inner { align-items: flex-start; justify-content: center; gap: 36px; min-height: 600px;
+      padding-top: clamp(56px, 9vh, 112px); padding-bottom: clamp(56px, 9vh, 112px); }
+    .svc-hero .article-hero-inner > * { max-width: min(560px, 45%); width: 100%; }
+    .svc-hero .kicker { color: var(--gray-950); margin-bottom: 0; }
+    .svc-hero .kicker a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+    .svc-hero h1.stagger { color: var(--gray-950); text-shadow: none; font-size: clamp(40px, 4.6vw, 76px); margin: 0; width: auto; align-items: flex-start; }
+    .svc-hero h1.stagger span:last-child { padding-left: .8em; }
+    .svc-hero .toc-hero { background: rgba(250, 249, 245, .9); -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .svc-hero .toc .t { color: var(--gray-950); }
+    .svc-hero .toc .n { color: var(--gray-600); }
+    .svc-hero .toc .leader { background-image: radial-gradient(circle, rgba(20, 20, 19, .4) .8px, transparent 1px); }
+    .svc-hero .toc-hero a:hover .t { color: var(--clay-ink); }
+    .svc-hero-art { position: absolute; top: 0; right: 0; z-index: 0; height: 100%; width: 50%; }
+    @media (max-width: 900px) {
+      .svc-hero .article-hero-inner > * { max-width: none; }
+      .svc-hero .article-hero-inner { min-height: 0; }
+      .svc-hero-art { display: none; }
+    }
+  </style>
 </head>
 <body class="page-article">
   <a class="skip-link" href="#main">Skip to main content</a>
 
-  <header class="site-header on-dark" id="top">
+  <header class="site-header" id="top">
     <div class="wrap header-inner">
       <nav class="nav-left" aria-label="Main">
         <a class="pill" href="services.html" aria-current="true">Services</a>
@@ -180,12 +202,8 @@
 
   <main id="main">
 
-    <section class="article-hero grain" data-header-dark>
-      <canvas class="pool" data-variant="night" aria-hidden="true"></canvas>
-      <button class="hud-btn pool-toggle hero-toggle" type="button" aria-label="Pause animation" aria-pressed="false">
-        <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5v9M10.5 3.5v9" /></svg>
-        <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5 12 8l-7 4.5z" /></svg>
-      </button>
+    <section class="article-hero svc-hero" style="--svc-bg: #CBCADB">
+      <svg class="svc-hero-art" viewBox="0 0 840 630" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#141413"/></marker></defs><rect width="840" height="630" fill="#CBCADB"/><rect x="250" y="90" width="340" height="450" rx="12" fill="#FAF9F5" stroke="#141413" stroke-width="3"/><path d="M300 165H540" fill="none" stroke="#141413" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M300 215H520" fill="none" stroke="#141413" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M300 265H545" fill="none" stroke="#141413" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M300 315H480" fill="none" stroke="#141413" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M300 385H530" fill="none" stroke="#8E8DA0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M300 435H460" fill="none" stroke="#8E8DA0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><circle cx="590" cy="470" r="58" fill="#D97757" stroke="#C6613F" stroke-width="3"/><path d="M563 471L583 492L620 452" fill="none" stroke="#FAF9F5" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /></svg>
       <div class="article-hero-inner wrap">
         <p class="kicker"><a href="services.html">Services</a> · AI sales assistants</p>
         <h1 class="stagger">
@@ -200,11 +218,6 @@
 
     <div class="wrap article-grid">
       <aside class="article-side">
-        <dl class="article-meta">
-          <div><dt>Service</dt><dd>Research, call prep and first drafts.</dd></div>
-          <div><dt>Starts with</dt><dd><a href="method.html">Process analysis, up to two days</a></dd></div>
-          <div><dt>Fixed price</dt><dd>15,000 DKK excl. VAT</dd></div>
-        </dl>
         <nav class="side-toc" aria-label="On this page"><a href="#what">What is an AI sales assistant?</a><a href="#does">What does it do in a seller’s day?</a><a href="#not">What doesn’t it do?</a><a href="#time">How much time can it save?</a><a href="#systems">Which systems does it work with?</a><a href="#start">How do we start?</a><a href="#faq">Questions</a></nav>
       </aside>
 

@@ -101,11 +101,33 @@
 }
   </script>
   <link rel="stylesheet" href="../styles.css?v=33" />
+  <style>
+    .svc-hero { min-height: 0; background: var(--svc-bg); color: var(--gray-950); }
+    .svc-hero::before { display: none; }
+    .svc-hero .article-hero-inner { align-items: flex-start; justify-content: center; gap: 36px; min-height: 600px;
+      padding-top: clamp(56px, 9vh, 112px); padding-bottom: clamp(56px, 9vh, 112px); }
+    .svc-hero .article-hero-inner > * { max-width: min(560px, 45%); width: 100%; }
+    .svc-hero .kicker { color: var(--gray-950); margin-bottom: 0; }
+    .svc-hero .kicker a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+    .svc-hero h1.stagger { color: var(--gray-950); text-shadow: none; font-size: clamp(40px, 4.6vw, 76px); margin: 0; width: auto; align-items: flex-start; }
+    .svc-hero h1.stagger span:last-child { padding-left: .8em; }
+    .svc-hero .toc-hero { background: rgba(250, 249, 245, .9); -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .svc-hero .toc .t { color: var(--gray-950); }
+    .svc-hero .toc .n { color: var(--gray-600); }
+    .svc-hero .toc .leader { background-image: radial-gradient(circle, rgba(20, 20, 19, .4) .8px, transparent 1px); }
+    .svc-hero .toc-hero a:hover .t { color: var(--clay-ink); }
+    .svc-hero-art { position: absolute; top: 0; right: 0; z-index: 0; height: 100%; width: 50%; }
+    @media (max-width: 900px) {
+      .svc-hero .article-hero-inner > * { max-width: none; }
+      .svc-hero .article-hero-inner { min-height: 0; }
+      .svc-hero-art { display: none; }
+    }
+  </style>
 </head>
 <body class="page-article">
   <a class="skip-link" href="#main">Gå til hovedindhold</a>
 
-  <header class="site-header on-dark" id="top">
+  <header class="site-header" id="top">
     <div class="wrap header-inner">
       <nav class="nav-left" aria-label="Hovedmenu">
         <a class="pill" href="services.html">Ydelser</a>
@@ -142,12 +164,8 @@
 
   <main id="main">
 
-    <section class="article-hero grain" data-header-dark>
-      <canvas class="pool" data-variant="night" aria-hidden="true"></canvas>
-      <button class="hud-btn pool-toggle hero-toggle" type="button" aria-label="Sæt animation på pause" aria-pressed="false">
-        <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5v9M10.5 3.5v9" /></svg>
-        <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5 12 8l-7 4.5z" /></svg>
-      </button>
+    <section class="article-hero svc-hero" style="--svc-bg: #E3DACC">
+      <svg class="svc-hero-art" viewBox="0 0 840 630" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="840" height="630" fill="#E3DACC"/><g transform="translate(250 175) scale(12.5)"><rect x="0" y=".25" width="22" height="4.5" rx="2.25" fill="#141413"/><rect x="6" y="7.75" width="22" height="4.5" rx="2.25" fill="#D97757"/><rect x="0" y="15.25" width="15" height="4.5" rx="2.25" fill="#141413"/></g></svg>
       <div class="article-hero-inner wrap">
         <p class="kicker">Om lanes</p>
         <h1 class="stagger">
@@ -162,7 +180,6 @@
 
     <div class="wrap article-grid">
       <aside class="article-side">
-        <dl class="article-meta"><div><dt>Stiftet af</dt><dd>Danni Dahl</dd></div><div><dt>Ligger i</dt><dd>Aalborg</dd></div><div><dt>Arbejder med</dt><dd>Små og mellemstore B2B-teams</dd></div></dl>
         <nav class="side-toc" aria-label="På denne side"><a href="#what">Hvad er lanes?</a><a href="#who">Hvem står bag lanes?</a><a href="#believe">Hvad tror vi på?</a><a href="#work">Hvordan arbejder vi med jer?</a><a href="#where">Hvor holder vi til?</a></nav>
       </aside>
 
