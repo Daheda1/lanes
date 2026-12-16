@@ -106,7 +106,7 @@
           "name": "Can we see the changes before they’re made?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Merges and changes are shown as a list for you to approve. Nothing is changed on its own."
+            "text": "Yes. Merges and changes are shown as a list, and nothing is changed until you approve it."
           }
         },
         {
@@ -219,54 +219,60 @@
           <span>before you automate.</span>
         </h1>
         <nav class="toc toc-hero" aria-label="Contents">
-          <ol><li><a href="#what"><span class="n">1</span><span class="leader" aria-hidden="true"></span><span class="t">What is data cleaning?</span></a></li><li><a href="#plate"><span class="n">2</span><span class="leader" aria-hidden="true"></span><span class="t">What can it clean up?</span></a></li><li><a href="#how"><span class="n">3</span><span class="leader" aria-hidden="true"></span><span class="t">How does it work?</span></a></li><li><a href="#match"><span class="n">4</span><span class="leader" aria-hidden="true"></span><span class="t">How are duplicates found?</span></a></li><li><a href="#ongoing"><span class="n">5</span><span class="leader" aria-hidden="true"></span><span class="t">Is it a one-off or ongoing?</span></a></li><li><a href="#systems"><span class="n">6</span><span class="leader" aria-hidden="true"></span><span class="t">Which systems does it work with?</span></a></li><li><a href="#start"><span class="n">7</span><span class="leader" aria-hidden="true"></span><span class="t">How do we start?</span></a></li><li><a href="#faq"><span class="n">8</span><span class="leader" aria-hidden="true"></span><span class="t">Questions</span></a></li></ol>
+          <ol><li><a href="#what"><span class="n">1</span><span class="leader" aria-hidden="true"></span><span class="t">What is data cleaning?</span></a></li><li><a href="#plate"><span class="n">2</span><span class="leader" aria-hidden="true"></span><span class="t">What can it clean up?</span></a></li><li><a href="#gdpr"><span class="n">3</span><span class="leader" aria-hidden="true"></span><span class="t">Why do duplicates make GDPR harder?</span></a></li><li><a href="#how"><span class="n">4</span><span class="leader" aria-hidden="true"></span><span class="t">How does it work?</span></a></li><li><a href="#match"><span class="n">5</span><span class="leader" aria-hidden="true"></span><span class="t">How are duplicates found?</span></a></li><li><a href="#ongoing"><span class="n">6</span><span class="leader" aria-hidden="true"></span><span class="t">Is it a one-off or ongoing?</span></a></li><li><a href="#systems"><span class="n">7</span><span class="leader" aria-hidden="true"></span><span class="t">Which systems does it work with?</span></a></li><li><a href="#start"><span class="n">8</span><span class="leader" aria-hidden="true"></span><span class="t">How do we start?</span></a></li><li><a href="#faq"><span class="n">9</span><span class="leader" aria-hidden="true"></span><span class="t">Questions</span></a></li></ol>
         </nav>
       </div>
     </section>
 
     <div class="wrap article-grid">
       <aside class="article-side">
-        <nav class="side-toc" aria-label="On this page"><a href="#what">What is data cleaning?</a><a href="#plate">What can it clean up?</a><a href="#how">How does it work?</a><a href="#match">How are duplicates found?</a><a href="#ongoing">Is it a one-off or ongoing?</a><a href="#systems">Which systems does it work with?</a><a href="#start">How do we start?</a><a href="#faq">Questions</a></nav>
+        <nav class="side-toc" aria-label="On this page"><a href="#what">What is data cleaning?</a><a href="#plate">What can it clean up?</a><a href="#gdpr">Why do duplicates make GDPR harder?</a><a href="#how">How does it work?</a><a href="#match">How are duplicates found?</a><a href="#ongoing">Is it a one-off or ongoing?</a><a href="#systems">Which systems does it work with?</a><a href="#start">How do we start?</a><a href="#faq">Questions</a></nav>
       </aside>
 
       <article class="prose">
         <section id="what">
           <h2><span class="h-num">1</span> What is data cleaning?</h2>
           <p class="prose-lede">Data cleaning gets the information in your CRM, ERP and spreadsheets into a state you can trust: free text turned into structured fields, duplicate customers and contacts found and merged, and old or incomplete records corrected or archived. Advanced statistical analysis finds the likely matches, rules decide what counts as one and which value wins, and a person approves the changes.</p>
-          <p>Automation is only as good as the data it runs on. If the same customer exists three times with three spellings, routing, reminders and reports go wrong, and people stop trusting the system.</p>
+          <p>Any automation runs on your data, so if the same customer exists three times with three spellings, routing, reminders and reports go wrong, and people stop trusting the system.</p>
         </section>
         <section id="plate">
           <h2><span class="h-num">2</span> What can it clean up?</h2>
           <ul class="checks"><li><strong>Free text to structured data.</strong> Notes, emails, PDFs and old comment fields turned into fields you can sort and filter by, such as product, quantity, date or customer.</li><li><strong>Duplicates.</strong> Customers, contacts and products that exist more than once are found, even when names, addresses or spellings differ, and merged into one record.</li><li><strong>Old data.</strong> Outdated, incomplete or unused records are corrected, filled in from what you already have, or archived.</li><li><strong>Consistent formats.</strong> Phone numbers, addresses, names and categories written the same way everywhere.</li></ul>
         </section>
+        <section id="gdpr">
+          <h2><span class="h-num">3</span> Why do duplicates make GDPR harder?</h2>
+          <p>Under GDPR, people can ask to see the personal data you hold about them, and in many cases ask you to delete it. If the same person sits in your CRM three times, with different spellings or an old email address, it’s easy to miss a record. Then your answer to an access request is incomplete, or a deletion leaves a copy behind.</p>
+          <p>Once duplicates are merged, each customer and contact exists once, so answering a request means finding one record and everything linked to it.</p>
+          <p>Clearing out old records you no longer need helps too, since GDPR expects you to keep personal data only for as long as you need it.</p>
+        </section>
         <section id="how">
-          <h2><span class="h-num">3</span> How does it work?</h2>
+          <h2><span class="h-num">4</span> How does it work?</h2>
           <div class="callout"><ol class="deliverables"><li><span class="n">01</span><div><strong>Look at the data</strong><span>We go through a sample with you and agree on what a clean record looks like.</span></div></li><li><span class="n">02</span><div><strong>Write the rules</strong><span>What counts as a duplicate, which record wins in a merge, and what is too old to keep. Written down so you can read them.</span></div></li><li><span class="n">03</span><div><strong>Suggest the changes</strong><span>Statistical analysis compares names, addresses and other fields and scores how likely two records are to be the same. The rules turn that into a list of proposed changes.</span></div></li><li><span class="n">04</span><div><strong>A person approves</strong><span>You see the merges and changes before they are made. Nothing changes on its own.</span></div></li></ol></div>
         </section>
         <section id="match">
-          <h2><span class="h-num">4</span> How are duplicates found?</h2>
-          <p>With advanced statistical analysis, not guesswork. Each pair of records is compared field by field, such as name, address, phone number and email, and given a score for how likely they are to be the same. That is how “Jensen ApS” and “Jensen A/S, Aalborg” turn up as a probable match.</p>
-          <p>The score only suggests. The rules decide what counts as a match and which value wins, and a person approves. That way every merge can be explained.</p>
+          <h2><span class="h-num">5</span> How are duplicates found?</h2>
+          <p>We find them with advanced statistical analysis, which compares each pair of records field by field (name, address, phone number, email and so on) and scores how likely the two are to be the same. That is how “Jensen ApS” and “Jensen A/S, Aalborg” turn up as a probable match.</p>
+          <p>The score is only a suggestion. The rules decide what counts as a match and which value wins, and a person approves, so every merge can be explained.</p>
           <p>Everything runs locally, in a secure environment. Your customer data isn’t sent to outside services for the analysis.</p>
         </section>
         <section id="ongoing">
-          <h2><span class="h-num">5</span> Is it a one-off or ongoing?</h2>
+          <h2><span class="h-num">6</span> Is it a one-off or ongoing?</h2>
           <p>Both. Most teams start with a one-off clean-up of the data they already have. After that, the same rules can run as new data comes in, so duplicates and free text are caught when they arrive instead of piling up again. That part often goes together with <a href="sales-automation.html">sales automation</a> and <a href="crm-erp-integration.html">CRM and ERP integration</a>.</p>
         </section>
         <section id="systems">
-          <h2><span class="h-num">6</span> Which systems does it work with?</h2>
+          <h2><span class="h-num">7</span> Which systems does it work with?</h2>
           <p>We work with the common CRMs (HubSpot, Salesforce, Pipedrive, Microsoft Dynamics), Microsoft 365 and Google Workspace, Slack and Teams. If you run something else, we’ll tell you honestly whether we’re a good fit.</p>
           <p>Spreadsheets and exports from older systems work too.</p>
         </section>
         <section id="start">
-          <h2><span class="h-num">7</span> How do we start?</h2>
-          <p>Every build starts with the <a href="method.html">two-day process analysis</a>. We spend up to two days with the people who do the work, follow real cases from the first email to the invoice, and draw how the work runs today and how it could run.</p>
+          <h2><span class="h-num">8</span> How do we start?</h2>
+          <p>Every build starts with the <a href="method.html">two-day process analysis</a>. We spend up to two days with the people who do the work, follow cases from the first email to the invoice, and draw how the work runs today and how it could run.</p>
           <p>You get an as-is swimlane, a to-be swimlane and an estimate of the hours you get back and what it takes to build. It costs <strong>15,000 DKK excl. VAT</strong> as a fixed price. If the two days don’t turn up anything worth fixing, you don’t pay for them.</p>
-          <p>Sometimes the answer is a better checklist, not software. Then we say so. Read <a href="how-we-estimate-time.html">how we estimate the time you’ll get back</a>.</p>
+          <p>Sometimes the answer is a better checklist, and if that’s the case, we’ll tell you. Read <a href="how-we-estimate-time.html">how we estimate the time you’ll get back</a>.</p>
           <p>Related reading: <a href="when-ai-is-the-wrong-tool.html">When AI is the wrong tool</a> · <a href="a-third-of-sales-work.html">A third of sales work could run itself</a></p>
         </section>
         <section id="faq">
-          <h2><span class="h-num">8</span> Questions</h2>
+          <h2><span class="h-num">9</span> Questions</h2>
           <div class="faq">
             <details>
               <summary>Where is our data processed?</summary>
@@ -274,7 +280,7 @@
             </details>
             <details>
               <summary>Can we see the changes before they’re made?</summary>
-              <p>Yes. Merges and changes are shown as a list for you to approve. Nothing is changed on its own.</p>
+              <p>Yes. Merges and changes are shown as a list, and nothing is changed until you approve it.</p>
             </details>
             <details>
               <summary>What if two records disagree?</summary>
