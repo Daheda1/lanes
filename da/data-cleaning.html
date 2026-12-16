@@ -32,7 +32,7 @@
       "@id": "https://lanes.dk/da/data-cleaning.html#service",
       "name": "Datarensning",
       "serviceType": "Datarensning",
-      "description": "Datarensning får oplysningerne i jeres CRM, ERP og regneark i en stand, I kan stole på: fritekst gjort til strukturerede felter, dubletter af kunder og kontakter fundet og lagt sammen, og gamle eller ufuldstændige poster rettet eller arkiveret. AI læser, regler bestemmer, hvad der tæller som et match, og et menneske godkender ændringerne.",
+      "description": "Datarensning får oplysningerne i jeres CRM, ERP og regneark i en stand, I kan stole på: fritekst gjort til strukturerede felter, dubletter af kunder og kontakter fundet og lagt sammen, og gamle eller ufuldstændige poster rettet eller arkiveret. Avanceret statistisk analyse finder de sandsynlige match, regler bestemmer, hvad der tæller som et, og hvilken værdi der vinder, og et menneske godkender ændringerne.",
       "url": "https://lanes.dk/da/data-cleaning.html",
       "provider": {
         "@id": "https://lanes.dk/#organization"
@@ -93,6 +93,14 @@
       "@type": "FAQPage",
       "@id": "https://lanes.dk/da/data-cleaning.html#faq",
       "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Hvor bliver vores data behandlet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Lokalt i et sikkert miljø. Jeres kundedata bliver ikke sendt til eksterne tjenester for at blive analyseret, og vi underskriver en databehandleraftale, før vi rører ved noget system."
+          }
+        },
         {
           "@type": "Question",
           "name": "Kan vi se ændringerne, før de bliver lavet?",
@@ -193,7 +201,7 @@
           <span>før I automatiserer.</span>
         </h1>
         <nav class="toc toc-hero" aria-label="Indhold">
-          <ol><li><a href="#what"><span class="n">1</span><span class="leader" aria-hidden="true"></span><span class="t">Hvad er datarensning?</span></a></li><li><a href="#plate"><span class="n">2</span><span class="leader" aria-hidden="true"></span><span class="t">Hvad kan den rydde op i?</span></a></li><li><a href="#how"><span class="n">3</span><span class="leader" aria-hidden="true"></span><span class="t">Hvordan fungerer det?</span></a></li><li><a href="#ai"><span class="n">4</span><span class="leader" aria-hidden="true"></span><span class="t">Hvor passer AI ind?</span></a></li><li><a href="#ongoing"><span class="n">5</span><span class="leader" aria-hidden="true"></span><span class="t">Er det en engangsopgave eller løbende?</span></a></li><li><a href="#systems"><span class="n">6</span><span class="leader" aria-hidden="true"></span><span class="t">Hvilke systemer arbejder det med?</span></a></li><li><a href="#start"><span class="n">7</span><span class="leader" aria-hidden="true"></span><span class="t">Hvordan kommer vi i gang?</span></a></li><li><a href="#faq"><span class="n">8</span><span class="leader" aria-hidden="true"></span><span class="t">Spørgsmål</span></a></li></ol>
+          <ol><li><a href="#what"><span class="n">1</span><span class="leader" aria-hidden="true"></span><span class="t">Hvad er datarensning?</span></a></li><li><a href="#plate"><span class="n">2</span><span class="leader" aria-hidden="true"></span><span class="t">Hvad kan den rydde op i?</span></a></li><li><a href="#how"><span class="n">3</span><span class="leader" aria-hidden="true"></span><span class="t">Hvordan fungerer det?</span></a></li><li><a href="#match"><span class="n">4</span><span class="leader" aria-hidden="true"></span><span class="t">Hvordan bliver dubletter fundet?</span></a></li><li><a href="#ongoing"><span class="n">5</span><span class="leader" aria-hidden="true"></span><span class="t">Er det en engangsopgave eller løbende?</span></a></li><li><a href="#systems"><span class="n">6</span><span class="leader" aria-hidden="true"></span><span class="t">Hvilke systemer arbejder det med?</span></a></li><li><a href="#start"><span class="n">7</span><span class="leader" aria-hidden="true"></span><span class="t">Hvordan kommer vi i gang?</span></a></li><li><a href="#faq"><span class="n">8</span><span class="leader" aria-hidden="true"></span><span class="t">Spørgsmål</span></a></li></ol>
         </nav>
       </div>
     </section>
@@ -205,13 +213,13 @@
           <div><dt>Starter med</dt><dd><a href="method.html">Procesanalyse, op til to dage</a></dd></div>
           <div><dt>Fast pris</dt><dd>15.000 kr. ekskl. moms</dd></div>
         </dl>
-        <nav class="side-toc" aria-label="På denne side"><a href="#what">Hvad er datarensning?</a><a href="#plate">Hvad kan den rydde op i?</a><a href="#how">Hvordan fungerer det?</a><a href="#ai">Hvor passer AI ind?</a><a href="#ongoing">Er det en engangsopgave eller løbende?</a><a href="#systems">Hvilke systemer arbejder det med?</a><a href="#start">Hvordan kommer vi i gang?</a><a href="#faq">Spørgsmål</a></nav>
+        <nav class="side-toc" aria-label="På denne side"><a href="#what">Hvad er datarensning?</a><a href="#plate">Hvad kan den rydde op i?</a><a href="#how">Hvordan fungerer det?</a><a href="#match">Hvordan bliver dubletter fundet?</a><a href="#ongoing">Er det en engangsopgave eller løbende?</a><a href="#systems">Hvilke systemer arbejder det med?</a><a href="#start">Hvordan kommer vi i gang?</a><a href="#faq">Spørgsmål</a></nav>
       </aside>
 
       <article class="prose">
         <section id="what">
           <h2><span class="h-num">1</span> Hvad er datarensning?</h2>
-          <p class="prose-lede">Datarensning får oplysningerne i jeres CRM, ERP og regneark i en stand, I kan stole på: fritekst gjort til strukturerede felter, dubletter af kunder og kontakter fundet og lagt sammen, og gamle eller ufuldstændige poster rettet eller arkiveret. AI læser, regler bestemmer, hvad der tæller som et match, og et menneske godkender ændringerne.</p>
+          <p class="prose-lede">Datarensning får oplysningerne i jeres CRM, ERP og regneark i en stand, I kan stole på: fritekst gjort til strukturerede felter, dubletter af kunder og kontakter fundet og lagt sammen, og gamle eller ufuldstændige poster rettet eller arkiveret. Avanceret statistisk analyse finder de sandsynlige match, regler bestemmer, hvad der tæller som et, og hvilken værdi der vinder, og et menneske godkender ændringerne.</p>
           <p>Automatisering er aldrig bedre end de data, den kører på. Findes den samme kunde tre gange med tre stavemåder, går fordeling, påmindelser og rapporter galt, og folk holder op med at stole på systemet.</p>
         </section>
         <section id="plate">
@@ -220,11 +228,13 @@
         </section>
         <section id="how">
           <h2><span class="h-num">3</span> Hvordan fungerer det?</h2>
-          <div class="callout"><ol class="deliverables"><li><span class="n">01</span><div><strong>Se på data</strong><span>Vi gennemgår et udsnit sammen med jer og bliver enige om, hvordan en ren post ser ud.</span></div></li><li><span class="n">02</span><div><strong>Skriv reglerne</strong><span>Hvad der tæller som en dublet, hvilken post der vinder ved en sammenlægning, og hvad der er for gammelt at beholde. Skrevet ned, så I kan læse dem.</span></div></li><li><span class="n">03</span><div><strong>Foreslå ændringerne</strong><span>AI læser fritekst og finder sandsynlige dubletter. Reglerne gør det til en liste med foreslåede ændringer.</span></div></li><li><span class="n">04</span><div><strong>Et menneske godkender</strong><span>I ser sammenlægninger og ændringer, før de bliver lavet. Intet ændrer sig af sig selv.</span></div></li></ol></div>
+          <div class="callout"><ol class="deliverables"><li><span class="n">01</span><div><strong>Se på data</strong><span>Vi gennemgår et udsnit sammen med jer og bliver enige om, hvordan en ren post ser ud.</span></div></li><li><span class="n">02</span><div><strong>Skriv reglerne</strong><span>Hvad der tæller som en dublet, hvilken post der vinder ved en sammenlægning, og hvad der er for gammelt at beholde. Skrevet ned, så I kan læse dem.</span></div></li><li><span class="n">03</span><div><strong>Foreslå ændringerne</strong><span>Statistisk analyse sammenligner navne, adresser og andre felter og giver en score for, hvor sandsynligt det er, at to poster er den samme. Reglerne gør det til en liste med foreslåede ændringer.</span></div></li><li><span class="n">04</span><div><strong>Et menneske godkender</strong><span>I ser sammenlægninger og ændringer, før de bliver lavet. Intet ændrer sig af sig selv.</span></div></li></ol></div>
         </section>
-        <section id="ai">
-          <h2><span class="h-num">4</span> Hvor passer AI ind?</h2>
-          <p>AI er god til det rodede: at læse en note skrevet i en fart eller se, at “Jensen ApS” og “Jensen A/S, Aalborg” sandsynligvis er den samme virksomhed. Det er det forkerte værktøj til at bestemme, hvad der skal ske. Så AI læser, reglerne bestemmer, hvad der tæller som et match, og hvilken værdi der vinder, og et menneske godkender. Mere i <a href="when-ai-is-the-wrong-tool.html">Når AI er det forkerte værktøj</a>.</p>
+        <section id="match">
+          <h2><span class="h-num">4</span> Hvordan bliver dubletter fundet?</h2>
+          <p>Med avanceret statistisk analyse og ikke gætværk. Hvert par af poster bliver sammenlignet felt for felt, som navn, adresse, telefonnummer og mail, og får en score for, hvor sandsynligt det er, at de er den samme. Sådan dukker “Jensen ApS” og “Jensen A/S, Aalborg” op som et sandsynligt match.</p>
+          <p>Scoren foreslår kun. Reglerne bestemmer, hvad der tæller som et match, og hvilken værdi der vinder, og et menneske godkender. Så kan hver sammenlægning forklares.</p>
+          <p>Det hele kører lokalt i et sikkert miljø. Jeres kundedata bliver ikke sendt til eksterne tjenester for at blive analyseret.</p>
         </section>
         <section id="ongoing">
           <h2><span class="h-num">5</span> Er det en engangsopgave eller løbende?</h2>
@@ -245,6 +255,10 @@
         <section id="faq">
           <h2><span class="h-num">8</span> Spørgsmål</h2>
           <div class="faq">
+            <details>
+              <summary>Hvor bliver vores data behandlet?</summary>
+              <p>Lokalt i et sikkert miljø. Jeres kundedata bliver ikke sendt til eksterne tjenester for at blive analyseret, og vi underskriver en databehandleraftale, før vi rører ved noget system.</p>
+            </details>
             <details>
               <summary>Kan vi se ændringerne, før de bliver lavet?</summary>
               <p>Ja. Sammenlægninger og ændringer bliver vist som en liste, I godkender. Intet bliver ændret af sig selv.</p>
