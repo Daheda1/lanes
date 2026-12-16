@@ -20,6 +20,7 @@ Contact: hello@lanes.dk, +45 91 74 05 80.
 - [AI sales assistants](https://lanes.dk/ai-sales-assistants.html): account briefs, call summaries in the CRM and first drafts, with a seller approving everything
 - [Quote automation](https://lanes.dk/quote-automation.html): pricing written down as rules so quotes are drafted and checked the same day
 - [CRM and ERP integration](https://lanes.dk/crm-erp-integration.html): orders read from email and PDF and proposed in the ERP, and a CRM that fills itself in
+- [Data cleaning](https://lanes.dk/data-cleaning.html): free text turned into structured data, duplicates found and merged, and old records cleaned up, with a person approving every change
 
 ## Articles
 

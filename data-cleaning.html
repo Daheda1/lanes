@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Data cleaning: duplicates, free text and old records · lanes</title>
+  <meta name="description" content="Free text turned into structured data, duplicate customers and contacts found and merged, and old records cleaned up, with a person approving every change." />
+  <meta property="og:title" content="Data cleaning" />
+  <meta property="og:image" content="https://lanes.dk/og/data-cleaning.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta property="og:description" content="Duplicates merged, free text structured, old data cleaned up." />
+  <meta name="theme-color" content="#141413" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141413'/%3E%3Crect x='5' y='7.5' width='16' height='4' rx='2' fill='%23FAF9F5'/%3E%3Crect x='10' y='14' width='16' height='4' rx='2' fill='%23D97757'/%3E%3Crect x='5' y='20.5' width='11' height='4' rx='2' fill='%23FAF9F5'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&display=swap" rel="stylesheet" />
+  <link rel="canonical" href="https://lanes.dk/data-cleaning.html" />
+  <link rel="alternate" hreflang="en" href="https://lanes.dk/data-cleaning.html" />
+  <link rel="alternate" hreflang="da" href="https://lanes.dk/da/data-cleaning.html" />
+  <link rel="alternate" hreflang="x-default" href="https://lanes.dk/data-cleaning.html" />
+  <meta property="og:url" content="https://lanes.dk/data-cleaning.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="lanes" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": "https://lanes.dk/data-cleaning.html#service",
+      "name": "Data cleaning",
+      "serviceType": "Data cleaning",
+      "description": "Data cleaning gets the information in your CRM, ERP and spreadsheets into a state you can trust: free text turned into structured fields, duplicate customers and contacts found and merged, and old or incomplete records corrected or archived. AI does the reading, rules decide what counts as a match, and a person approves the changes.",
+      "url": "https://lanes.dk/data-cleaning.html",
+      "provider": {
+        "@id": "https://lanes.dk/#organization"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "Denmark"
+      },
+      "offers": {
+        "@type": "Offer",
+        "name": "Process analysis, up to two days",
+        "price": "15000",
+        "priceCurrency": "DKK"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://lanes.dk/data-cleaning.html",
+      "url": "https://lanes.dk/data-cleaning.html",
+      "name": "Data cleaning: duplicates, free text and old records · lanes",
+      "description": "Free text turned into structured data, duplicate customers and contacts found and merged, and old records cleaned up, with a person approving every change.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://lanes.dk/#website"
+      },
+      "about": {
+        "@id": "https://lanes.dk/data-cleaning.html#service"
+      },
+      "breadcrumb": {
+        "@id": "https://lanes.dk/data-cleaning.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://lanes.dk/data-cleaning.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://lanes.dk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Services",
+          "item": "https://lanes.dk/services.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Data cleaning",
+          "item": "https://lanes.dk/data-cleaning.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://lanes.dk/data-cleaning.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can we see the changes before they’re made?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Merges and changes are shown as a list for you to approve. Nothing is changed on its own."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if two records disagree?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The rules decide which value wins, for example the newest one, or the one from the ERP. Cases the rules can’t settle go to a person."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does it cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It starts with the process analysis, which takes up to two days and costs 15,000 DKK excl. VAT, as a fixed price. The build is scoped and priced from the time estimate in the to-be, so you know what you get back before you decide."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who keeps it running after launch?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We do. Your team gets trained on it, and we watch for problems, fix what breaks and adjust it when your products, prices or people change. You shouldn’t need an IT department to keep it working."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What about our data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A data processing agreement is signed before we touch any system. Read our privacy policy for what we collect and why."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="stylesheet" href="styles.css?v=33" />
+</head>
+<body class="page-article">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header on-dark" id="top">
+    <div class="wrap header-inner">
+      <nav class="nav-left" aria-label="Main">
+        <a class="pill" href="services.html" aria-current="true">Services</a>
+        <a class="pill" href="about.html">About</a>
+        <a class="pill" href="method.html">Method</a>
+      </nav>
+
+      <a class="brand" href="index.html" aria-label="lanes, home">
+        <svg class="mark" viewBox="0 0 28 20" aria-hidden="true"><rect class="mark-bar" x="0" y=".25" width="22" height="4.5" rx="2.25"/><rect x="6" y="7.75" width="22" height="4.5" rx="2.25" fill="#D97757"/><rect class="mark-bar" x="0" y="15.25" width="15" height="4.5" rx="2.25"/></svg>
+        <span class="brand-text" aria-hidden="true">lanes</span>
+      </a>
+
+      <div class="nav-right">
+        <a class="pill pill-lang" href="da/data-cleaning.html" lang="da" hreflang="da" aria-label="Dansk version">DA</a>
+        <a class="pill" href="articles.html">Articles</a>
+        <a class="pill pill-dark" href="#contact">Book a call</a>
+        <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h9" /></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <div class="wrap">
+        <a href="services.html">Services</a>
+        <a href="about.html">About</a>
+        <a href="method.html">Method</a>
+        <a href="articles.html">Articles</a>
+        <a href="#contact">Book a call</a>
+        <a href="da/data-cleaning.html" lang="da" hreflang="da">Dansk</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="article-hero grain" data-header-dark>
+      <canvas class="pool" data-variant="night" aria-hidden="true"></canvas>
+      <button class="hud-btn pool-toggle hero-toggle" type="button" aria-label="Pause animation" aria-pressed="false">
+        <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5v9M10.5 3.5v9" /></svg>
+        <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5 12 8l-7 4.5z" /></svg>
+      </button>
+      <div class="article-hero-inner wrap">
+        <p class="kicker"><a href="services.html">Services</a> · Data cleaning</p>
+        <h1 class="stagger">
+          <span>Data cleaning,</span>
+          <span>before you automate.</span>
+        </h1>
+        <nav class="toc toc-hero" aria-label="Contents">
+          <ol><li><a href="#what"><span class="n">1</span><span class="leader" aria-hidden="true"></span><span class="t">What is data cleaning?</span></a></li><li><a href="#plate"><span class="n">2</span><span class="leader" aria-hidden="true"></span><span class="t">What can it clean up?</span></a></li><li><a href="#how"><span class="n">3</span><span class="leader" aria-hidden="true"></span><span class="t">How does it work?</span></a></li><li><a href="#ai"><span class="n">4</span><span class="leader" aria-hidden="true"></span><span class="t">Where does AI fit?</span></a></li><li><a href="#ongoing"><span class="n">5</span><span class="leader" aria-hidden="true"></span><span class="t">Is it a one-off or ongoing?</span></a></li><li><a href="#systems"><span class="n">6</span><span class="leader" aria-hidden="true"></span><span class="t">Which systems does it work with?</span></a></li><li><a href="#start"><span class="n">7</span><span class="leader" aria-hidden="true"></span><span class="t">How do we start?</span></a></li><li><a href="#faq"><span class="n">8</span><span class="leader" aria-hidden="true"></span><span class="t">Questions</span></a></li></ol>
+        </nav>
+      </div>
+    </section>
+
+    <div class="wrap article-grid">
+      <aside class="article-side">
+        <dl class="article-meta">
+          <div><dt>Service</dt><dd>Duplicates, free text and old records.</dd></div>
+          <div><dt>Starts with</dt><dd><a href="method.html">Process analysis, up to two days</a></dd></div>
+          <div><dt>Fixed price</dt><dd>15,000 DKK excl. VAT</dd></div>
+        </dl>
+        <nav class="side-toc" aria-label="On this page"><a href="#what">What is data cleaning?</a><a href="#plate">What can it clean up?</a><a href="#how">How does it work?</a><a href="#ai">Where does AI fit?</a><a href="#ongoing">Is it a one-off or ongoing?</a><a href="#systems">Which systems does it work with?</a><a href="#start">How do we start?</a><a href="#faq">Questions</a></nav>
+      </aside>
+
+      <article class="prose">
+        <section id="what">
+          <h2><span class="h-num">1</span> What is data cleaning?</h2>
+          <p class="prose-lede">Data cleaning gets the information in your CRM, ERP and spreadsheets into a state you can trust: free text turned into structured fields, duplicate customers and contacts found and merged, and old or incomplete records corrected or archived. AI does the reading, rules decide what counts as a match, and a person approves the changes.</p>
+          <p>Automation is only as good as the data it runs on. If the same customer exists three times with three spellings, routing, reminders and reports go wrong, and people stop trusting the system.</p>
+        </section>
+        <section id="plate">
+          <h2><span class="h-num">2</span> What can it clean up?</h2>
+          <ul class="checks"><li><strong>Free text to structured data.</strong> Notes, emails, PDFs and old comment fields turned into fields you can sort and filter by, such as product, quantity, date or customer.</li><li><strong>Duplicates.</strong> Customers, contacts and products that exist more than once are found, even when names, addresses or spellings differ, and merged into one record.</li><li><strong>Old data.</strong> Outdated, incomplete or unused records are corrected, filled in from what you already have, or archived.</li><li><strong>Consistent formats.</strong> Phone numbers, addresses, names and categories written the same way everywhere.</li></ul>
+        </section>
+        <section id="how">
+          <h2><span class="h-num">3</span> How does it work?</h2>
+          <div class="callout"><ol class="deliverables"><li><span class="n">01</span><div><strong>Look at the data</strong><span>We go through a sample with you and agree on what a clean record looks like.</span></div></li><li><span class="n">02</span><div><strong>Write the rules</strong><span>What counts as a duplicate, which record wins in a merge, and what is too old to keep. Written down so you can read them.</span></div></li><li><span class="n">03</span><div><strong>Suggest the changes</strong><span>AI reads the free text and spots likely duplicates. The rules turn that into a list of proposed changes.</span></div></li><li><span class="n">04</span><div><strong>A person approves</strong><span>You see the merges and changes before they are made. Nothing changes on its own.</span></div></li></ol></div>
+        </section>
+        <section id="ai">
+          <h2><span class="h-num">4</span> Where does AI fit?</h2>
+          <p>AI is good at the messy part: reading a note written in a hurry, or seeing that “Jensen ApS” and “Jensen A/S, Aalborg” are probably the same company. It is the wrong tool for deciding what happens next. So AI reads, the rules decide what counts as a match and which value wins, and a person approves. More in <a href="when-ai-is-the-wrong-tool.html">When AI is the wrong tool</a>.</p>
+        </section>
+        <section id="ongoing">
+          <h2><span class="h-num">5</span> Is it a one-off or ongoing?</h2>
+          <p>Both. Most teams start with a one-off clean-up of the data they already have. After that, the same rules can run as new data comes in, so duplicates and free text are caught when they arrive instead of piling up again. That part often goes together with <a href="sales-automation.html">sales automation</a> and <a href="crm-erp-integration.html">CRM and ERP integration</a>.</p>
+        </section>
+        <section id="systems">
+          <h2><span class="h-num">6</span> Which systems does it work with?</h2>
+          <p>We work with the common CRMs (HubSpot, Salesforce, Pipedrive, Microsoft Dynamics), Microsoft 365 and Google Workspace, Slack and Teams. If you run something else, we’ll tell you honestly whether we’re a good fit.</p>
+          <p>Spreadsheets and exports from older systems work too.</p>
+        </section>
+        <section id="start">
+          <h2><span class="h-num">7</span> How do we start?</h2>
+          <p>Every build starts with the <a href="method.html">two-day process analysis</a>. We spend up to two days with the people who do the work, follow real cases from the first email to the invoice, and draw how the work runs today and how it could run.</p>
+          <p>You get an as-is swimlane, a to-be swimlane and an estimate of the hours you get back and what it takes to build. It costs <strong>15,000 DKK excl. VAT</strong> as a fixed price. If the two days don’t turn up anything worth fixing, you don’t pay for them.</p>
+          <p>Sometimes the answer is a better checklist, not software. Then we say so. Read <a href="how-we-estimate-time.html">how we estimate the time you’ll get back</a>.</p>
+          <p>Related reading: <a href="when-ai-is-the-wrong-tool.html">When AI is the wrong tool</a> · <a href="a-third-of-sales-work.html">A third of sales work could run itself</a></p>
+        </section>
+        <section id="faq">
+          <h2><span class="h-num">8</span> Questions</h2>
+          <div class="faq">
+            <details>
+              <summary>Can we see the changes before they’re made?</summary>
+              <p>Yes. Merges and changes are shown as a list for you to approve. Nothing is changed on its own.</p>
+            </details>
+            <details>
+              <summary>What if two records disagree?</summary>
+              <p>The rules decide which value wins, for example the newest one, or the one from the ERP. Cases the rules can’t settle go to a person.</p>
+            </details>
+            <details>
+              <summary>What does it cost?</summary>
+              <p>It starts with the process analysis, which takes up to two days and costs 15,000 DKK excl. VAT, as a fixed price. The build is scoped and priced from the time estimate in the to-be, so you know what you get back before you decide.</p>
+            </details>
+            <details>
+              <summary>Who keeps it running after launch?</summary>
+              <p>We do. Your team gets trained on it, and we watch for problems, fix what breaks and adjust it when your products, prices or people change. You shouldn’t need an IT department to keep it working.</p>
+            </details>
+            <details>
+              <summary>What about our data?</summary>
+              <p>A data processing agreement is signed before we touch any system. Read our <a href="privacy.html">privacy policy</a> for what we collect and why.</p>
+            </details>
+          </div>
+        </section>
+      </article>
+    </div>
+
+    <section class="wrap section contact" id="contact">
+      <p class="statement">
+        <strong>Let's find out what's worth automating.</strong>
+        Thirty minutes on a call to find the process worth looking at. If it makes sense, we book the two days. If it doesn't, we'll say so.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-dark btn-lg" href="index.html#contact">Book a call <span aria-hidden="true">→</span></a>
+        <a class="btn btn-flat btn-lg" href="services.html">All services</a>
+      </div>
+      <nav aria-label="Other services" style="margin-top:56px"><p style="font:600 13px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--gray-500);margin:0 0 12px">Other services</p><ul class="checks"><li><a href="method.html">Two-day process analysis</a></li><li><a href="sales-automation.html">Sales automation</a></li><li><a href="ai-sales-assistants.html">AI sales assistants</a></li><li><a href="quote-automation.html">Quotes and proposals</a></li><li><a href="crm-erp-integration.html">Data and integrations</a></li></ul></nav>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="sf-row">
+        <a class="sf-brand" href="index.html" aria-label="lanes, home"><svg class="mark" viewBox="0 0 28 20" aria-hidden="true"><rect class="mark-bar" x="0" y=".25" width="22" height="4.5" rx="2.25"/><rect x="6" y="7.75" width="22" height="4.5" rx="2.25" fill="#D97757"/><rect class="mark-bar" x="0" y="15.25" width="15" height="4.5" rx="2.25"/></svg><span>lanes</span></a>
+        <nav class="sf-nav" aria-label="Footer">
+          <a href="services.html">Services</a>
+          <a href="method.html">Method</a>
+          <a href="articles.html">Articles</a>
+          <a href="index.html#contact">Contact</a>
+        </nav>
+      </div>
+      <div class="sf-legal">
+        <span>© <span id="year">2026</span> lanes · Aalborg</span>
+        <span class="sf-links"><a href="da/data-cleaning.html" lang="da" hreflang="da">Dansk</a><a href="terms.html">General terms (in Danish)</a><a href="privacy.html">Privacy</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js?v=18"></script>
+</body>
+</html>
