@@ -13,26 +13,26 @@ Contact: hello@lanes.dk, +45 91 74 05 80.
 ## Pages
 
 - [Home](https://lanes.dk/): what lanes does, how the two days work, common problems, the founder and contact form
-- [About](https://lanes.dk/about.html): who is behind lanes (founder Danni Dahl, AI engineer, Aalborg University), what we believe and how we work
-- [Services](https://lanes.dk/services.html): the five services, what each one does and the problem it removes
-- [The lanes method](https://lanes.dk/method.html): the two-day analysis step by step, the deliverable, and what happens if you go ahead
-- [Sales automation](https://lanes.dk/sales-automation.html): lead routing, first replies, follow-up on quiet quotes and CRM hygiene, built on readable rules
-- [AI sales assistants](https://lanes.dk/ai-sales-assistants.html): account briefs, call summaries in the CRM and first drafts, with a seller approving everything
-- [Quote automation](https://lanes.dk/quote-automation.html): pricing written down as rules so quotes are drafted and checked the same day
-- [CRM and ERP integration](https://lanes.dk/crm-erp-integration.html): orders read from email and PDF and proposed in the ERP, and a CRM that fills itself in
-- [Data cleaning](https://lanes.dk/data-cleaning.html): free text turned into structured data, duplicates found and merged, and old records cleaned up, with a person approving every change
+- [About](https://lanes.dk/about): who is behind lanes (founder Danni Dahl, AI engineer, Aalborg University), what we believe and how we work
+- [Services](https://lanes.dk/services): the five services, what each one does and the problem it removes
+- [The lanes method](https://lanes.dk/method): the two-day analysis step by step, the deliverable, and what happens if you go ahead
+- [Sales automation](https://lanes.dk/sales-automation): lead routing, first replies, follow-up on quiet quotes and CRM hygiene, built on readable rules
+- [AI sales assistants](https://lanes.dk/ai-sales-assistants): account briefs, call summaries in the CRM and first drafts, with a seller approving everything
+- [Quote automation](https://lanes.dk/quote-automation): pricing written down as rules so quotes are drafted and checked the same day
+- [CRM and ERP integration](https://lanes.dk/crm-erp-integration): orders read from email and PDF and proposed in the ERP, and a CRM that fills itself in
+- [Data cleaning](https://lanes.dk/data-cleaning): free text turned into structured data, duplicates found and merged, and old records cleaned up, with a person approving every change
 
 ## Articles
 
-- [How to draw your own swimlane in an afternoon](https://lanes.dk/draw-your-own-swimlane.html): a practical guide a small team can follow on its own
-- [How we estimate the time you'll get back](https://lanes.dk/how-we-estimate-time.html): touch time, frequency and waiting, with a worked example
-- [A third of sales work could run itself](https://lanes.dk/a-third-of-sales-work.html): McKinsey's estimate that about a third of sales tasks can be automated, which third that is in a small B2B team, and where to start
-- [The first hour](https://lanes.dk/the-first-hour.html): what the 2011 Harvard Business Review study on lead response time found, its limits, and what it means for B2B quote requests
-- [What an hour of sales time costs](https://lanes.dk/what-sales-time-costs.html): Statistics Denmark's 2025 figures for what sales and office roles earn per hour worked, and how to use them in an estimate
-- [Ask the questions before you quote](https://lanes.dk/ask-the-questions-first.html): why a fixed automatic first reply with your standard questions saves days on every quote, with an example reply
-- [When AI is the wrong tool](https://lanes.dk/when-ai-is-the-wrong-tool.html): where rules win, where AI earns its place, and a four-question test
+- [How to draw your own swimlane in an afternoon](https://lanes.dk/draw-your-own-swimlane): a practical guide a small team can follow on its own
+- [How we estimate the time you'll get back](https://lanes.dk/how-we-estimate-time): touch time, frequency and waiting, with a worked example
+- [A third of sales work could run itself](https://lanes.dk/a-third-of-sales-work): McKinsey's estimate that about a third of sales tasks can be automated, which third that is in a small B2B team, and where to start
+- [The first hour](https://lanes.dk/the-first-hour): what the 2011 Harvard Business Review study on lead response time found, its limits, and what it means for B2B quote requests
+- [What an hour of sales time costs](https://lanes.dk/what-sales-time-costs): Statistics Denmark's 2025 figures for what sales and office roles earn per hour worked, and how to use them in an estimate
+- [Ask the questions before you quote](https://lanes.dk/ask-the-questions-first): why a fixed automatic first reply with your standard questions saves days on every quote, with an example reply
+- [When AI is the wrong tool](https://lanes.dk/when-ai-is-the-wrong-tool): where rules win, where AI earns its place, and a four-question test
 
 ## Legal
 
-- [General terms (in Danish)](https://lanes.dk/terms.html): the terms behind every offer and agreement, with a plain-language summary of each section
-- [Privacy policy](https://lanes.dk/privacy.html): what personal data lanes collects and why
+- [General terms (in Danish)](https://lanes.dk/terms): the terms behind every offer and agreement, with a plain-language summary of each section
+- [Privacy policy](https://lanes.dk/privacy): what personal data lanes collects and why

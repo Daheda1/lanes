@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>lanes reveal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700&display=swap" rel="stylesheet" />
+<style>
+  :root { --bg: #141413; --fg: #FAF9F5; }
+  :root[data-theme="light"] { --bg: #FAF9F5; --fg: #141413; }
+  html, body { margin: 0; height: 100%; background: var(--bg); overflow: hidden; }
+  body { display: grid; place-items: center; cursor: pointer; font-family: "Figtree", system-ui, sans-serif; }
+  canvas { display: block; }
+  #hint {
+    position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%);
+    font: 500 12px/1 "Figtree", system-ui, sans-serif; letter-spacing: .02em;
+    color: var(--fg); opacity: .45; transition: opacity 1.2s ease; white-space: nowrap; pointer-events: none;
+  }
+  #hint.hide { opacity: 0; }
+  #rec { position: fixed; top: 18px; right: 20px; width: 10px; height: 10px; border-radius: 50%; background: #D97757; opacity: 0; }
+  #rec.on { opacity: 1; animation: blink 1s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: .2; } }
+  #err { position: fixed; inset: 0; display: none; place-items: center; color: var(--fg); font: 500 15px/1.5 system-ui; text-align: center; padding: 24px; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hint">Space or click: replay · T: light / dark · S: square / 16:9 · R: record video · F: fullscreen</div>
+<div id="rec"></div>
+<div id="err">This reveal needs WebGL2, which this browser doesn't offer.</div>
+
+<script>
+(() => {
+  // ======================================================================
+  // Brand
+  // ======================================================================
+  const INK = [0x14/255, 0x14/255, 0x13/255];
+  const IVORY = [0xFA/255, 0xF9/255, 0xF5/255];
+  const CLAY = [0xD9/255, 0x77/255, 0x57/255];
+
+  // Lockup geometry in the brand SVG's units (viewBox 0 0 112 22).
+  const BARS = [
+    { x0: 0, x1: 22, y: 3.5,  r: 2.25 },
+    { x0: 6, x1: 28, y: 11,   r: 2.25 },   // clay: lands at 0..22, then steps 6 right
+    { x0: 0, x1: 15, y: 18.5, r: 2.25 },
+  ];
+  const LOCKUP_W = 112, LOCKUP_CX = 56, LOCKUP_CY = 11;
+  const MARK_SHIFT = LOCKUP_CX - 14;        // offset that centres the mark on its own
+
+  // The knot from the home page (index.html, .m-knot), viewBox 0 0 400 600.
+  // Three threads tangle, pass a dotted gate at x=250, and leave as straight lanes.
+  const KNOT = [
+    { y: 250, clay: 0, d: [[-10,170],[90,90,170,330,90,290],[20,255,130,140,190,230],[225,282,210,250,250,250]] },
+    { y: 300, clay: 1, d: [[-10,330],[70,440,160,200,120,270],[85,340,205,395,210,320],[213,298,224,300,250,300]] },
+    { y: 350, clay: 0, d: [[-10,470],[100,420,60,230,150,260],[245,292,115,405,200,370],[232,357,228,350,250,350]] },
+  ];
+  const GATE_X = 250, KNOT_CX = 150, KNOT_CY = 300, KNOT_H = 420;
+  const K = 260;                                 // samples per thread
+
+  // ======================================================================
+  // Timeline (seconds)
+  // ======================================================================
+  const T = {
+    draw: 0.2, drawDur: 1.7, drawStagger: 0.18,  // threads draw themselves
+    gate: 0.9,                                   // dotted gate appears
+    untie: 2.55, untieDur: 0.95, untieSpread: 0.6, // the knot pulls taut, right to left
+    merge: 3.95, mergeDur: 1.0, mergeStagger: 0.14, // lanes close up into the mark
+    step: 5.05, stepDur: 0.75,                   // the clay lane steps right
+    open: 5.9, openDur: 1.05,                    // mark slides left, name appears
+    lift: 6.8, liftDur: 1.1,                     // lockup rises, slogan comes in under it
+    line1: 7.05, line2: 7.27, lineDur: 0.95,
+    end: 9.8,
+  };
+
+  // ======================================================================
+  // Easing
+  // ======================================================================
+  const clamp01 = (x) => Math.min(1, Math.max(0, x));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const seg = (t, start, dur) => clamp01((t - start) / dur);
+  const easeOut3 = (x) => 1 - Math.pow(1 - x, 3);
+  const easeInOut = (x) => x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2;
+  const easeOutBack = (x, s = 1.9) => 1 + (s + 1) * Math.pow(x - 1, 3) + s * Math.pow(x - 1, 2);
+  const brandEase = (() => {                    // the site's --ease: cubic-bezier(.2,.7,.2,1)
+    const x1 = .2, y1 = .7, x2 = .2, y2 = 1;
+    const bx = (t) => 3*x1*t*(1-t)**2 + 3*x2*t*t*(1-t) + t**3;
+    const by = (t) => 3*y1*t*(1-t)**2 + 3*y2*t*t*(1-t) + t**3;
+    return (x) => { let lo = 0, hi = 1; for (let i = 0; i < 22; i++) { const m = (lo+hi)/2; bx(m) < x ? lo = m : hi = m; } return by((lo+hi)/2); };
+  })();
+
+  // ======================================================================
+  // Knot sampling: dense polyline, then resampled evenly by arc length
+  // ======================================================================
+  const sampleThread = (th, endX) => {
+    const pts = [th.d[0].slice()];
+    let [px, py] = th.d[0];
+    for (let c = 1; c < th.d.length; c++) {
+      const [x1, y1, x2, y2, x3, y3] = th.d[c];
+      for (let i = 1; i <= 80; i++) {
+        const t = i / 80, u = 1 - t;
+        pts.push([u*u*u*px + 3*u*u*t*x1 + 3*u*t*t*x2 + t*t*t*x3, u*u*u*py + 3*u*u*t*y1 + 3*u*t*t*y2 + t*t*t*y3]);
+      }
+      px = x3; py = y3;
+    }
+    for (let i = 1; i <= 40; i++) pts.push([lerp(px, endX, i / 40), py]);   // straight exit
+    const acc = [0];
+    for (let i = 1; i < pts.length; i++) acc.push(acc[i-1] + Math.hypot(pts[i][0]-pts[i-1][0], pts[i][1]-pts[i-1][1]));
+    const L = acc[acc.length - 1], out = [];
+    let j = 0;
+    for (let k = 0; k < K; k++) {
+      const s = k / (K - 1) * L;
+      while (j < acc.length - 2 && acc[j+1] < s) j++;
+      const f = (s - acc[j]) / (acc[j+1] - acc[j] || 1);
+      out.push([lerp(pts[j][0], pts[j+1][0], f), lerp(pts[j][1], pts[j+1][1], f)]);
+    }
+    return { pts: out, L };
+  };
+
+  // ======================================================================
+  // GL
+  // ======================================================================
+  const canvas = document.getElementById("c");
+  const gl = canvas.getContext("webgl2", { antialias: false, alpha: false });
+  if (!gl) { document.getElementById("err").style.display = "grid"; return; }
+
+  const compile = (type, src) => {
+    const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+    return s;
+  };
+  const program = (vs, fs, names) => {
+    const p = gl.createProgram();
+    gl.attachShader(p, compile(gl.VERTEX_SHADER, vs));
+    gl.attachShader(p, compile(gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+    const u = {}; names.forEach((n) => u[n] = gl.getUniformLocation(p, n));
+    return { p, u };
+  };
+
+  const COMMON = `
+  uniform vec2 uRes; uniform float uScale; uniform vec2 uCenter;
+  uniform vec3 uBg, uFg, uClay; uniform float uDark; uniform float uTime;
+  float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+  vec3 finish(vec3 col, vec2 frag){
+    vec2 q = frag / uRes - .5;
+    col *= 1. - uDark * .32 * dot(q, q);
+    return col + (hash(frag + fract(uTime) * 91.) - .5) * mix(.018, .028, uDark);
+  }`;
+
+  // ---- pass 1: background, grid, gate, glow, wordmark, slogan ----
+  const BG = program(`#version 300 es
+  in vec2 aPos; void main(){ gl_Position = vec4(aPos, 0., 1.); }`,
+  `#version 300 es
+  precision highp float;
+  ${COMMON}
+  uniform float uGrid;        // grid opacity
+  uniform float uGridStep;    // world units between grid lines
+  uniform vec2 uGridOrigin;
+  uniform vec4 uGate;         // x, y0, y1, alpha
+  uniform float uGateDot;     // dot spacing
+  uniform float uGlow; uniform vec2 uGlowPos;
+  uniform sampler2D uLines;   // r: top thread, g: clay thread, b: bottom thread (coverage)
+  uniform sampler2D uText; uniform vec4 uTextRect; uniform float uTextClip; uniform float uTextAlpha;
+  uniform sampler2D uSlogan; uniform vec4 uSloganRect; uniform float uSloganSplit;
+  uniform vec2 uLineOff; uniform vec2 uLineAlpha;
+  out vec4 o;
+  void main(){
+    vec2 frag = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);
+    vec2 p = (frag - uRes * .5) / uScale + uCenter;
+    float aa = .75 / uScale;
+    vec3 col = uBg;
+
+    // paper grid, as in the illustration
+    vec2 g = abs(fract((p - uGridOrigin) / uGridStep + .5) - .5) * uGridStep;
+    float gridLine = smoothstep(aa * 1.4, 0., min(g.x, g.y));
+    col = mix(col, uFg, gridLine * uGrid);
+
+    // dotted gate where the threads become lanes
+    if (uGate.w > 0.){
+      float yy = clamp(p.y, uGate.y, uGate.z);
+      float dy = (fract((yy - uGate.y) / uGateDot + .5) - .5) * uGateDot;
+      float d = length(vec2(p.x - uGate.x, (p.y - yy) + dy)) - uGateDot * .09;
+      col = mix(col, uFg, smoothstep(aa, -aa, d) * uGate.w * .8);
+    }
+
+    // soft clay light behind the moving lane
+    float gd = length((p - uGlowPos) * vec2(.45, 1.));
+    col += uClay * uGlow * exp(-gd * .09) * mix(.10, .22, uDark);
+
+    // threads / lanes / bars: one coverage channel each, so overlapping pieces never add up
+    vec4 L = texture(uLines, gl_FragCoord.xy / uRes);
+    col = mix(col, uFg, L.r);
+    col = mix(col, uFg, L.b);
+    col = mix(col, uClay, L.g);
+
+    // wordmark (sampled unconditionally so mip selection stays smooth)
+    vec2 tuv = (p - uTextRect.xy) / uTextRect.zw;
+    float tin = step(0., tuv.x) * step(tuv.x, 1.) * step(0., tuv.y) * step(tuv.y, 1.);
+    float ta = texture(uText, tuv).a * tin * smoothstep(uTextClip + aa, uTextClip - aa, p.x);
+    col = mix(col, uFg, ta * uTextAlpha);
+
+    // slogan: each line rises out of its own band
+    float line2 = step(uSloganSplit, p.y);
+    vec2 sp = p - vec2(0., mix(uLineOff.x, uLineOff.y, line2));
+    vec2 suv = (sp - uSloganRect.xy) / uSloganRect.zw;
+    float sIn = step(0., suv.x) * step(suv.x, 1.) * step(0., suv.y) * step(suv.y, 1.);
+    // each line only shows its own part of the texture, so neither can pick up the other while moving
+    float band = line2 > .5 ? step(uSloganSplit, sp.y) : step(sp.y, uSloganSplit);
+    float sa = texture(uSlogan, suv).a * sIn * band * mix(uLineAlpha.x, uLineAlpha.y, line2);
+    col = mix(col, uFg, sa);
+
+    o = vec4(finish(col, frag), 1.);
+  }`,
+  ["uRes","uScale","uCenter","uBg","uFg","uClay","uDark","uTime","uGrid","uGridStep","uGridOrigin",
+   "uGate","uGateDot","uGlow","uGlowPos","uLines","uText","uTextRect","uTextClip","uTextAlpha",
+   "uSlogan","uSloganRect","uSloganSplit","uLineOff","uLineAlpha"]);
+
+  // ---- line program: round-capped segments (threads, lanes, bars), instanced ----
+  const SEG = program(`#version 300 es
+  in vec2 aCorner;            // quad corner in [-1,1]^2
+  in vec4 aSeg;               // ax, ay, bx, by (world)
+  in vec4 aStyle;             // radius, channel (0,1,2), alpha, -
+  uniform vec2 uRes; uniform float uScale; uniform vec2 uCenter;
+  out vec2 vP; flat out vec4 vSeg; flat out vec4 vStyle;
+  void main(){
+    vec2 a = aSeg.xy, b = aSeg.zw;
+    vec2 dir = b - a; float len = length(dir);
+    dir = len > 1e-5 ? dir / len : vec2(1., 0.);
+    vec2 nrm = vec2(-dir.y, dir.x);
+    float r = aStyle.x + 2. / uScale;
+    vec2 p = mix(a, b, aCorner.x * .5 + .5) + dir * aCorner.x * r + nrm * aCorner.y * r;
+    vP = p; vSeg = aSeg; vStyle = aStyle;
+    vec2 px = (p - uCenter) * uScale + uRes * .5;
+    gl_Position = vec4(px.x / uRes.x * 2. - 1., 1. - px.y / uRes.y * 2., 0., 1.);
+  }`,
+  `#version 300 es
+  precision highp float;
+  ${COMMON}
+  in vec2 vP; flat in vec4 vSeg; flat in vec4 vStyle;
+  out vec4 o;
+  void main(){
+    vec2 a = vSeg.xy, ba = vSeg.zw - a;
+    float h = clamp(dot(vP - a, ba) / max(dot(ba, ba), 1e-8), 0., 1.);
+    float d = length(vP - a - ba * h) - vStyle.x;
+    float aa = .75 / uScale;
+    float cov = smoothstep(aa, -aa, d) * vStyle.z;
+    if (cov <= 0.) discard;
+    int ch = int(vStyle.y + .5);
+    o = vec4(ch == 0 ? cov : 0., ch == 1 ? cov : 0., ch == 2 ? cov : 0., 0.);
+  }`,
+  ["uRes","uScale","uCenter","uBg","uFg","uClay","uDark","uTime"]);
+
+  // fullscreen triangle
+  const bgVao = gl.createVertexArray(); gl.bindVertexArray(bgVao);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+  const aPos = gl.getAttribLocation(BG.p, "aPos");
+  gl.enableVertexAttribArray(aPos); gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+
+  // segment instances
+  const MAX_SEG = 3 * (K - 1);
+  const inst = new Float32Array(MAX_SEG * 8);
+  const segVao = gl.createVertexArray(); gl.bindVertexArray(segVao);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const aCorner = gl.getAttribLocation(SEG.p, "aCorner");
+  gl.enableVertexAttribArray(aCorner); gl.vertexAttribPointer(aCorner, 2, gl.FLOAT, false, 0, 0);
+  const instBuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, instBuf);
+  gl.bufferData(gl.ARRAY_BUFFER, inst.byteLength, gl.DYNAMIC_DRAW);
+  const aSeg = gl.getAttribLocation(SEG.p, "aSeg"), aStyle = gl.getAttribLocation(SEG.p, "aStyle");
+  gl.enableVertexAttribArray(aSeg); gl.vertexAttribPointer(aSeg, 4, gl.FLOAT, false, 32, 0); gl.vertexAttribDivisor(aSeg, 1);
+  gl.enableVertexAttribArray(aStyle); gl.vertexAttribPointer(aStyle, 4, gl.FLOAT, false, 32, 16); gl.vertexAttribDivisor(aStyle, 1);
+  gl.bindVertexArray(null);
+
+  // offscreen layer the threads are drawn into (max-blended coverage per channel)
+  const lineTex = gl.createTexture(), lineFbo = gl.createFramebuffer();
+  let lineSize = "";
+  const ensureLineLayer = (w, h) => {
+    if (lineSize === w + "x" + h) return;
+    lineSize = w + "x" + h;
+    gl.bindTexture(gl.TEXTURE_2D, lineTex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, lineFbo);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, lineTex, 0);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  };
+
+  // ======================================================================
+  // Text textures
+  // ======================================================================
+  const makeTex = (c2) => {
+    const t = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c2);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    return t;
+  };
+
+  // wordmark: Figtree Bold, x=35, baseline 17.5, 22 units, tracking -0.9
+  const text = { tex: null, w: 60, rect: [35, 0, 60, 22] };
+  const buildText = () => {
+    const F = 512, unit = 22 / F;
+    const c2 = document.createElement("canvas"), ctx = c2.getContext("2d");
+    const set = () => { ctx.font = `700 ${F}px Figtree, system-ui, sans-serif`; if ("letterSpacing" in ctx) ctx.letterSpacing = `${-0.9 / 22 * F}px`; };
+    set();
+    const m = ctx.measureText("lanes"), pad = Math.ceil(F * .08), base = Math.ceil(F * .98);
+    c2.width = Math.ceil(m.width) + pad * 2; c2.height = Math.ceil(F * 1.25);
+    set(); ctx.fillStyle = "#fff"; ctx.fillText("lanes", pad, base);
+    text.tex = makeTex(c2);
+    text.w = m.width * unit;
+    text.rect = [35 - pad * unit, 17.5 - base * unit, c2.width * unit, c2.height * unit];
+  };
+
+  // slogan: Figtree Medium, two centred lines under the lockup
+  const SLOGAN = ["Let’s automate", "the boring part"];
+  const SLOGAN_SIZE = 9.5, SLOGAN_GAP = 13, SLOGAN_LH = 1.18;
+  const slogan = { tex: null, rect: [0, 0, 1, 1], split: 0, h: 34 };
+  const buildSlogan = () => {
+    const F = 320, unit = SLOGAN_SIZE / F;
+    const c2 = document.createElement("canvas"), ctx = c2.getContext("2d");
+    const set = () => { ctx.font = `500 ${F}px Figtree, system-ui, sans-serif`; if ("letterSpacing" in ctx) ctx.letterSpacing = `${-0.02 * F}px`; };
+    set();
+    const w = Math.max(...SLOGAN.map((l) => ctx.measureText(l).width));
+    const pad = Math.ceil(F * .1), asc = F * .92, lh = F * SLOGAN_LH;
+    c2.width = Math.ceil(w) + pad * 2;
+    c2.height = Math.ceil(pad + asc + lh + F * .3 + pad);
+    set(); ctx.fillStyle = "#fff"; ctx.textAlign = "center";
+    const b1 = pad + asc, b2 = b1 + lh;
+    ctx.fillText(SLOGAN[0], c2.width / 2, b1);
+    ctx.fillText(SLOGAN[1], c2.width / 2, b2);
+    slogan.tex = makeTex(c2);
+    const capTop = pad + F * .2;                     // ~ascender top of line 1
+    const top = 22 + SLOGAN_GAP - capTop * unit;
+    slogan.rect = [LOCKUP_CX - c2.width * unit / 2, top, c2.width * unit, c2.height * unit];
+    slogan.split = top + (b1 + F * .24) * unit;
+    slogan.h = (b2 + F * .24 - capTop) * unit + SLOGAN_GAP;
+  };
+
+  // ======================================================================
+  // Sizing
+  // ======================================================================
+  // square for LinkedIn by default (?format=wide or S for 16:9)
+  let square = new URLSearchParams(location.search).get("format") !== "wide";
+  let fixed = null;   // [w,h] while recording
+  const resize = () => {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const aspect = square ? 1 : 16 / 9;
+    const cssW = Math.min(innerWidth, innerHeight * aspect), cssH = cssW / aspect;
+    canvas.style.width = cssW + "px"; canvas.style.height = cssH + "px";
+    const w = fixed ? fixed[0] : Math.round(cssW * dpr);
+    const h = fixed ? fixed[1] : Math.round(cssH * dpr);
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    gl.viewport(0, 0, w, h);
+  };
+  addEventListener("resize", resize);
+
+  // threads are re-sampled when the frame's aspect changes (their exit runs to the right edge)
+  let threads = null, threadsKey = "";
+  const ensureThreads = (endX) => {
+    const key = Math.round(endX);
+    if (key === threadsKey) return;
+    threadsKey = key;
+    threads = KNOT.map((th) => ({ ...th, ...sampleThread(th, endX) }));
+  };
+
+  // ======================================================================
+  // Frame
+  // ======================================================================
+  let theme = new URLSearchParams(location.search).get("theme") === "light" ? "light" : "dark";
+
+  const frame = (t) => {
+    const W = canvas.width, H = canvas.height;
+    const sq = W / H < 1.2;
+    const scale = Math.min(W * (sq ? .6 : .44) / LOCKUP_W, H * .6 / (22 + slogan.h));
+    const viewW = W / scale, viewH = H / scale;
+
+    // knot space -> world: knot fills most of the height, centred a little left of middle
+    const k = Math.min(viewH * .86 / KNOT_H, viewW * (sq ? .78 : .62) / 260);
+    const nudge = sq ? .02 : .08;   // knot sits a little left of centre
+    const toWorld = (x, y) => [LOCKUP_CX + (x - KNOT_CX) * k - viewW * nudge, LOCKUP_CY + (y - KNOT_CY) * k];
+    const rightEdgeKnot = KNOT_CX + (viewW * (.5 + nudge)) / k + 20;
+    const leftEdgeKnot = KNOT_CX - (viewW * (.5 - nudge)) / k - 20;
+    ensureThreads(rightEdgeKnot);
+
+    const open = brandEase(seg(t, T.open, T.openDur));
+    const shift = MARK_SHIFT * (1 - open);
+    const stepT = seg(t, T.step, T.stepDur);
+    const step = 6 * easeOutBack(stepT);
+    const threadR = 1.25 * k;
+
+    let n = 0;
+    const push = (ax, ay, bx, by, r, clay, alpha) => {
+      const o = n * 8;
+      inst[o] = ax; inst[o+1] = ay; inst[o+2] = bx; inst[o+3] = by;
+      inst[o+4] = r; inst[o+5] = clay; inst[o+6] = alpha; inst[o+7] = 0;
+      n++;
+    };
+
+    // draw order: ink threads first, clay on top
+    const order = [0, 2, 1];
+    const merged = [];
+    for (const ti of order) {
+      const th = threads[ti], bar = BARS[ti];
+      const reveal = easeInOut(seg(t, T.draw + T.drawStagger * ti, T.drawDur));
+      const m = easeInOut(seg(t, T.merge + (ti === 1 ? 2 : 0) * T.mergeStagger + (ti === 2 ? T.mergeStagger : 0), T.mergeDur));
+      merged[ti] = m;
+      const bx0 = bar.x0 + shift - (ti === 1 ? 6 - step : 0);
+      const bx1 = bar.x1 + shift - (ti === 1 ? 6 - step : 0);
+      const pts = th.pts;
+      let prev = null;
+      for (let j = 0; j < K; j++) {
+        const s = j / (K - 1);
+        // untie: the right end pulls taut first, the pull travels left
+        const u = easeInOut(seg(t, T.untie + (1 - s) * T.untieSpread, T.untieDur));
+        const [kx, ky] = pts[j];
+        const sx = lerp(leftEdgeKnot, rightEdgeKnot, s);
+        let [x, y] = toWorld(lerp(kx, sx, u), lerp(ky, th.y, u));
+        // merge: the straight lane closes up into its bar
+        x = lerp(x, lerp(bx0, bx1, s), m);
+        y = lerp(y, bar.y, m);
+        const cur = [x, y];
+        if (prev) {
+          const s0 = (j - 1) / (K - 1);
+          if (s0 < reveal) {
+            const f = clamp01((reveal - s0) / (s - s0));
+            push(prev[0], prev[1], lerp(prev[0], x, f), lerp(prev[1], y, f), lerp(threadR, bar.r, m), ti, 1);
+          }
+        }
+        prev = cur;
+      }
+    }
+
+    // ---- shared uniforms ----
+    const dark = theme === "dark";
+    const lift = brandEase(seg(t, T.lift, T.liftDur));
+    const cy = LOCKUP_CY + lift * slogan.h / 2;
+    const setCommon = (u) => {
+      gl.uniform2f(u.uRes, W, H); gl.uniform1f(u.uScale, scale); gl.uniform2f(u.uCenter, LOCKUP_CX, cy);
+      gl.uniform3fv(u.uBg, dark ? INK : IVORY); gl.uniform3fv(u.uFg, dark ? IVORY : INK); gl.uniform3fv(u.uClay, CLAY);
+      gl.uniform1f(u.uDark, dark ? 1 : 0); gl.uniform1f(u.uTime, t);
+    };
+
+    // ---- pass 1: threads into the line layer ----
+    ensureLineLayer(W, H);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, lineFbo);
+    gl.viewport(0, 0, W, H);
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    if (n) {
+      gl.enable(gl.BLEND); gl.blendEquation(gl.MAX); gl.blendFunc(gl.ONE, gl.ONE);
+      gl.useProgram(SEG.p); setCommon(SEG.u);
+      gl.bindBuffer(gl.ARRAY_BUFFER, instBuf);
+      gl.bufferSubData(gl.ARRAY_BUFFER, 0, inst, 0, n * 8);
+      gl.bindVertexArray(segVao);
+      gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, n);
+      gl.blendEquation(gl.FUNC_ADD);
+    }
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.viewport(0, 0, W, H);
+
+    // ---- pass 2: background, lines, text ----
+    gl.disable(gl.BLEND);
+    gl.useProgram(BG.p); setCommon(BG.u);
+    gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, lineTex); gl.uniform1i(BG.u.uLines, 2);
+    const gridIn = easeOut3(seg(t, 0, 1.2)) * (1 - easeInOut(seg(t, T.untie + .4, 1.6)));
+    gl.uniform1f(BG.u.uGrid, gridIn * (dark ? .055 : .07));
+    gl.uniform1f(BG.u.uGridStep, 20 * k);
+    const go = toWorld(0, 0); gl.uniform2f(BG.u.uGridOrigin, go[0], go[1]);
+    const gateA = easeOut3(seg(t, T.gate, .6)) * (1 - seg(t, T.untie, .5));
+    const g0 = toWorld(GATE_X, 205), g1 = toWorld(GATE_X, 395);
+    gl.uniform4f(BG.u.uGate, g0[0], g0[1], g1[1], gateA);
+    gl.uniform1f(BG.u.uGateDot, 8 * k);
+    const glow = Math.sin(Math.PI * clamp01(stepT * 1.2)) * (1 - .55 * stepT) + .35 * clamp01(stepT) * (1 - open * .6);
+    gl.uniform1f(BG.u.uGlow, Math.max(0, glow) * merged[1]);
+    gl.uniform2f(BG.u.uGlowPos, 17 + shift - 6 + step, BARS[1].y);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, text.tex); gl.uniform1i(BG.u.uText, 0);
+    const tr = text.rect;
+    gl.uniform4f(BG.u.uTextRect, tr[0] + shift, tr[1], tr[2], tr[3]);
+    gl.uniform1f(BG.u.uTextClip, 35 + shift + (text.w + 3) * open - 2);
+    gl.uniform1f(BG.u.uTextAlpha, clamp01(open * 3));
+    const l1 = brandEase(seg(t, T.line1, T.lineDur)), l2 = brandEase(seg(t, T.line2, T.lineDur));
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, slogan.tex); gl.uniform1i(BG.u.uSlogan, 1);
+    gl.uniform4fv(BG.u.uSloganRect, slogan.rect);
+    gl.uniform1f(BG.u.uSloganSplit, slogan.split);
+    gl.uniform2f(BG.u.uLineOff, (1 - l1) * SLOGAN_SIZE * 1.1, (1 - l2) * SLOGAN_SIZE * 1.1);
+    gl.uniform2f(BG.u.uLineAlpha, clamp01(l1 * 1.6), clamp01(l2 * 1.6));
+    gl.bindVertexArray(bgVao);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+    gl.bindVertexArray(null);
+  };
+
+  // ======================================================================
+  // Playback
+  // ======================================================================
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const applyTheme = () => document.documentElement.dataset.theme = theme;
+  applyTheme();
+
+  let freezeAt = parseFloat(new URLSearchParams(location.search).get("t"));     // ?t=4.2 holds that moment (for stills)
+  window.lanesSeek = (sec) => { freezeAt = sec == null ? NaN : sec; if (sec == null) replay(); };  // console: lanesSeek(4.2), lanesSeek() to play
+  let start = performance.now();
+  const loop = (now) => {
+    resize();
+    frame(reduced ? T.end : (isNaN(freezeAt) ? (now - start) / 1000 : freezeAt));
+    requestAnimationFrame(loop);
+  };
+  const replay = () => { start = performance.now(); };
+
+  // ---- recording ----
+  const recDot = document.getElementById("rec");
+  let recorder = null;
+  const record = () => {
+    if (recorder || !canvas.captureStream || !window.MediaRecorder) return;
+    const types = ["video/mp4;codecs=avc1.640028", "video/mp4", "video/webm;codecs=vp9", "video/webm"];
+    const type = types.find((m) => MediaRecorder.isTypeSupported(m));
+    if (!type) return;
+    fixed = square ? [1080, 1080] : [1920, 1080]; resize();
+    const chunks = [];
+    recorder = new MediaRecorder(canvas.captureStream(60), { mimeType: type, videoBitsPerSecond: 16e6 });
+    recorder.ondataavailable = (e) => e.data.size && chunks.push(e.data);
+    recorder.onstop = () => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob(chunks, { type }));
+      a.download = `lanes-reveal-${square ? "square" : "wide"}-${theme}.${type.startsWith("video/mp4") ? "mp4" : "webm"}`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      recorder = null; fixed = null;
+      recDot.classList.remove("on");
+    };
+    replay();
+    recorder.start();
+    recDot.classList.add("on");
+    setTimeout(() => recorder && recorder.stop(), (T.end + .6) * 1000);
+  };
+
+  // ---- input ----
+  const hint = document.getElementById("hint");
+  setTimeout(() => hint.classList.add("hide"), 3500);
+  addEventListener("click", () => { if (!recorder) replay(); });
+  addEventListener("keydown", (e) => {
+    if (recorder) return;
+    const k = e.key.toLowerCase();
+    if (k === " " || k === "enter") { e.preventDefault(); replay(); }
+    else if (k === "t") { theme = theme === "dark" ? "light" : "dark"; applyTheme(); }
+    else if (k === "r") record();
+    else if (k === "s") { square = !square; resize(); }
+    else if (k === "f") document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
+    else if (k === "h") hint.classList.toggle("hide");
+  });
+
+  // wait for Figtree (max 2.5s), then start
+  const fontReady = document.fonts
+    ? Promise.race([Promise.all([document.fonts.load("700 64px Figtree"), document.fonts.load("500 64px Figtree")]), new Promise((r) => setTimeout(r, 2500))])
+    : Promise.resolve();
+  fontReady.then(() => { buildText(); buildSlogan(); start = performance.now(); requestAnimationFrame(loop); });
+})();
+</script>
+</body>
+</html>
