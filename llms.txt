@@ -13,7 +13,8 @@ Contact: hello@lanes.dk, +45 91 74 05 80. CVR 42945722.
 ## Pages
 
 - [Home](https://lanes.dk/): what lanes does, how the two days work, common problems, the founder and contact form
-- [AI-konsulent i Aalborg og Nordjylland](https://lanes.dk/da/ai-konsulent-aalborg) (Danish): local page for companies in Aalborg and North Jutland, what lanes does, how it works and travel
+- [AI-konsulent i Aalborg og Nordjylland](https://lanes.dk/da/ai-konsulent-aalborg) (Danish): for teams with developers who need machine learning and AI expertise on a project, on site in North Jutland or remote
+- [Maskinlæring, der virker i drift](https://lanes.dk/da/maskinlaering) (Danish): machine learning for companies, what it can be used for, when it is the wrong choice, data requirements and how a project runs
 - [About](https://lanes.dk/about): who is behind lanes (founder Danni Dahl, AI engineer, Aalborg University), what we believe and how we work
 - [Services](https://lanes.dk/services): the five services, what each one does and the problem it removes
 - [The lanes method](https://lanes.dk/method): the two-day analysis step by step, the deliverable, and what happens if you go ahead
